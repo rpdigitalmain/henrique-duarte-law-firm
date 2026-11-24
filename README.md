@@ -61,7 +61,25 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwright starts the Vite development server locally and runs the tests in `test/` using Chromium. In CI, Playwright serves the production build from the previous step.
+Playwright starts the Vite development server locally and runs the tests in `test/e2e/` using Chromium. In CI, Playwright serves the production build from the previous step.
+
+### Nginx security tests
+
+Start the production container with `docker compose up --build --wait`, then
+run `npm run test:security`. The tests check response headers and confirm
+that hidden paths and missing assets return HTTP 404. CI runs the same tests
+against its production container.
+
+### Performance tests
+
+With Chrome installed, run `npm run test:performance` to audit the production Home and Gallery pages. npm fetches the pinned Lighthouse CI CLI on first use. Each URL gets three mobile runs. Median LCP above 2.5 seconds and CLS above 0.1 produce warnings while the baseline is established. Reports are written to `.lighthouseci/reports/` and retained as GitHub Actions artifacts for seven days.
+
+Run `npx playwright install chromium` once, then `npm run test:performance:budgets`.
+The suite builds the site and opens each route three times in fresh Chromium
+contexts at a mobile viewport. It uses self-hosted fonts and an
+unthrottled local preview. The initial regression budgets are 85 kB of
+JavaScript and 8 kB of CSS (gzip estimates for requested assets), and a
+2-second median from navigation start until the test observes a visible heading.
 
 ### Run CI locally with act
 

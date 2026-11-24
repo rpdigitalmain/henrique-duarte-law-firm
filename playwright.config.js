@@ -8,7 +8,7 @@ const baseURL = `http://${host}:${port}`
 const isCI = Boolean(process.env.CI)
 
 export default defineConfig({
-  testDir: './test',
+  testDir: './test/e2e',
   testMatch: '**/*.spec.js',
   outputDir: join(tmpdir(), 'henrique-duarte-law-firm-playwright'),
   preserveOutput: 'never',

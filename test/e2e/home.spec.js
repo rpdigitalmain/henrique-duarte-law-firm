@@ -1,10 +1,5 @@
 import { expect, test } from '@playwright/test'
 
-test.beforeEach(async ({ page }) => {
-  // Exercise the local font fallback without depending on Google Fonts in CI.
-  await page.route('https://fonts.googleapis.com/**', route => route.abort())
-})
-
 test('changes the home highlight and follows its link', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
@@ -78,4 +73,30 @@ test('keeps legacy contact bookmarks working', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('What would you like to discuss?')
   await expect(page.locator('#contact')).toBeInViewport()
   await expect(page.locator('.page-head')).toHaveClass(/is-scrolled/)
+})
+
+test('keeps scenario strips wide enough to loop and respects reduced motion', async ({ page }) => {
+  await page.setViewportSize({ width: 2560, height: 900 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+
+  const belts = page.locator('.reviews .belt')
+  await expect(belts).toHaveCount(2)
+  for (const belt of await belts.all()) {
+    const strips = belt.locator('.strip')
+    await expect(strips).toHaveCount(2)
+    await expect(strips.last()).toHaveAttribute('aria-hidden', 'true')
+
+    const [viewport, firstStrip, secondStrip] = await belt.evaluate(element => [
+      element.clientWidth,
+      ...Array.from(element.querySelectorAll('.strip'), strip => strip.offsetWidth),
+    ])
+    expect(firstStrip).toBeGreaterThanOrEqual(viewport)
+    expect(secondStrip).toBe(firstStrip)
+  }
+
+  const track = belts.first().locator('.track')
+  await expect(track).toHaveCSS('animation-iteration-count', 'infinite')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(track).toHaveCSS('animation-name', 'none')
 })
