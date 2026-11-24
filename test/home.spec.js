@@ -1,7 +1,58 @@
 import { expect, test } from '@playwright/test'
 
-test('renders the template homepage', async ({ page }) => {
+test('changes the home highlight and follows its link', async ({ page }) => {
   await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Let’s talk before you decide.')
 
-  await expect(page.getByRole('heading', { level: 1, name: 'Vue Template' })).toBeVisible()
+  const highlight = page.getByRole('button', { name: 'Show slide 2' })
+  await highlight.click()
+  await expect(highlight).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What should you agree on before signing?')
+  await page.getByRole('link', { name: 'Explore my services' }).click()
+  await expect(page).toHaveURL('/services')
+  await expect(page).toHaveTitle('Services | Helena Valença — Law Practice')
+  await expect(page.locator('.legal-grid li')).toHaveCount(9)
+})
+
+test('serves internal pages directly and keeps the FAQ interactive', async ({ page }) => {
+  for (const [path, heading] of [
+    ['/about', 'I’m Helena Valença, based in Belo Horizonte.'],
+    ['/gallery', 'A place to talk things through'],
+    ['/faq', 'Questions before your first consultation'],
+  ]) {
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading)
+  }
+
+  const faq = page.locator('.faq-layout')
+  await expect(faq.locator('details')).toHaveCount(12)
+  await faq.getByText('Can we meet by video?').click()
+  await expect(faq.locator('details').nth(1)).toHaveAttribute('open', '')
+  await expect(faq.locator('details').first()).not.toHaveAttribute('open', '')
+})
+
+test('opens the mobile menu and reaches contact from WhatsApp', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/sobre.html')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('I’m Helena Valença, based in Belo Horizonte.')
+
+  const menu = page.getByRole('button', { name: 'Menu' })
+  await menu.click()
+  await expect(menu).toHaveAttribute('aria-expanded', 'true')
+  await page.keyboard.press('Escape')
+  await expect(menu).toBeFocused()
+  await expect(menu).toHaveAttribute('aria-expanded', 'false')
+
+  await page.getByRole('link', { name: 'WhatsApp - go to contact' }).click()
+  await expect(page).toHaveURL('/contact#contact')
+  await expect(page.locator('.page-head')).toHaveClass(/is-scrolled/)
+  await expect(page.getByRole('button', { name: 'Send' })).toBeDisabled()
+})
+
+test('keeps legacy contact bookmarks working', async ({ page }) => {
+  await page.goto('/contato.html#contato')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What would you like to discuss?')
+  await expect(page.locator('#contact')).toBeInViewport()
+  await expect(page.locator('.page-head')).toHaveClass(/is-scrolled/)
 })

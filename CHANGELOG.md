@@ -1,17 +1,24 @@
 # Changelog
 
-Este arquivo registra as mudanças relevantes do Vue Template.
+This file records notable changes to Henrique Duarte Law Firm.
 
-O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
 ### Added
 
-- Estrutura inicial com Vue 3, Vite, Tailwind CSS e ESLint.
-- Docker Compose e imagem de produção com Nginx.
-- Workflow do GitHub Actions para lint, build e testes de ponta a ponta.
-- Teste da página inicial com Playwright e Chromium, executado contra o build de produção na CI.
-- Configuração do `act` para executar a CI localmente.
+- Initial Vue 3, Vite, and ESLint setup.
+- Six pages built with Vue Router and shared components for navigation, contact, and frequently asked questions.
+- A floating WhatsApp button, a sticky header, and scroll reveal animations.
+- Docker Compose configuration and an Nginx production image.
+- GitHub Actions workflow for lint, build, and end-to-end tests.
+- Playwright coverage for navigation, the FAQ, and the mobile menu using Chromium and the production build in CI.
+- Local CI configuration for `act`.
+
+### Changed
+
+- Replaced Tailwind CSS with Sass organized into base, layout, component, and page styles.
+- Translated the site, documentation, and primary URLs into English.
 
 [Unreleased]: #unreleased

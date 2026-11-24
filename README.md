@@ -1,38 +1,37 @@
-# Vue Template
+# Henrique Duarte Law Firm
 
-[![CI](https://github.com/rpdigitalmain/vue-template/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rpdigitalmain/vue-template/actions/workflows/ci.yml?query=branch%3Amain)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ![Vue 3](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white)
 ![Node.js 24](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)
 ![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
-Template de frontend com Vue 3, JavaScript e Vite. A imagem de produção usa Nginx para servir o build.
+A law firm website built with Vue 3, Vue Router, Sass, and Vite. The demo features a fictional lawyer. The production image uses Nginx to serve the build.
 
-## Requisitos
+## Requirements
 
-- Node.js 24.12 ou superior, ou Node.js 22.18 ou superior da série 22, e npm.
-- Docker com Compose para executar o contêiner de produção.
-- `act` e Docker em execução para rodar a CI localmente.
+- Node.js 24.12 or later, or Node.js 22.18 or later in the 22.x series, and npm.
+- Docker with Compose to run the production container.
+- `act` and a running Docker engine to run CI locally.
 
-## Desenvolvimento
+## Development
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Abra [http://localhost:5173](http://localhost:5173). O código-fonte fica em `src/`. Os arquivos estáticos de `public/` são copiados para o build sem transformação.
+Open [http://localhost:5173](http://localhost:5173). Source files are in `src/`. Vite copies static files from `public/` into the build as-is.
 
-## Build e execução
+## Build and preview
 
 ```sh
 npm run build
 npm run preview
 ```
 
-O Vite gera o build em `dist/`. A prévia local fica em [http://localhost:4173](http://localhost:4173).
+Vite writes the production build to `dist/`. Open the local preview at [http://localhost:4173](http://localhost:4173).
 
 ### Docker
 
@@ -40,37 +39,37 @@ O Vite gera o build em `dist/`. A prévia local fica em [http://localhost:4173](
 docker compose up --build -d
 ```
 
-Abra [http://127.0.0.1:8080](http://127.0.0.1:8080). Para mudar a porta no host, defina `HOST_PORT` no ambiente ou em um arquivo `.env` ao lado do Compose, por exemplo, `HOST_PORT=8081`.
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080). To change the host port, set `HOST_PORT` in your environment or in a `.env` file next to the Compose file. For example, use `HOST_PORT=8081`.
 
-O Dockerfile compila o frontend com Node.js e copia `dist/` para uma imagem Nginx executada como usuário sem privilégios. O Nginx serve `index.html` para rotas do frontend acessadas diretamente.
+The Dockerfile builds the frontend with Node.js and copies `dist/` into an unprivileged Nginx image. Nginx serves `index.html` when visitors open frontend routes directly.
 
-Para parar e remover o contêiner, execute `docker compose down`.
+Run `docker compose down` to stop and remove the container.
 
-## Verificações
+## Checks
 
 ```sh
 npm run lint
 npm run build
 ```
 
-O ESLint verifica arquivos JavaScript e componentes Vue. O GitHub Actions executa lint, build e testes de ponta a ponta em pull requests e em pushes para `main` e `develop`.
+ESLint checks JavaScript files and Vue components. GitHub Actions runs lint, the build, and end-to-end tests on pull requests and on pushes to `main` and `develop`.
 
-### Testes de ponta a ponta
+### End-to-end tests
 
 ```sh
 npx playwright install chromium
 npm run test:e2e
 ```
 
-O Playwright inicia o servidor de desenvolvimento do Vite localmente e executa os testes de `test/` no Chromium. Na CI, o Playwright inicia a prévia do build gerado na etapa anterior.
+Playwright starts the Vite development server locally and runs the tests in `test/` using Chromium. In CI, Playwright serves the production build from the previous step.
 
-### CI local com act
+### Run CI locally with act
 
-Com o Docker em execução, rode os comandos a partir da raiz do repositório.
+With Docker running, execute these commands from the repository root.
 
 ```sh
 act push -j checks
 act pull_request -j checks
 ```
 
-O arquivo `.actrc` associa o runner `ubuntu-latest` à imagem `catthehacker/ubuntu:act-24.04`. Na primeira execução, o `act` baixa essa imagem.
+The `.actrc` file maps the `ubuntu-latest` runner to the `catthehacker/ubuntu:act-24.04` image. On the first run, `act` downloads that image.
