@@ -1,4 +1,5 @@
 <script setup>
+import Icon from '../components/ui/Icon.vue'
 import PageHero from '../components/shared/PageHero.vue'
 import { servicesPage } from '../data/pages/services'
 import { consultationSteps } from '../data/shared/consultations'
@@ -17,6 +18,7 @@ defineOptions({ name: 'ServicesPage' })
     <div class="legal-grid">
       <ul v-for="{ category, items } in services" :key="category">
         <li v-for="{ title, description } in items" :key="title" v-reveal>
+          <span class="service-check"><Icon name="check" /></span>
           <h3>{{ title }}</h3>
           <p>{{ description }}</p>
         </li>

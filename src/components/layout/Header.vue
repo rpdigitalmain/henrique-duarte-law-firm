@@ -1,4 +1,5 @@
 <script setup>
+import Icon from '../ui/Icon.vue'
 import { onMounted, onUnmounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { header as headerCopy } from '../../data/site/layout'
@@ -68,7 +69,7 @@ onUnmounted(() => {
         </RouterLink>
       </nav>
       <ButtonLink class="phone" to="/contact" @click="open = false">
-        <span aria-hidden="true">?</span>
+        <span aria-hidden="true"><Icon name="phone" /></span>
         <div><small>{{ headerCopy.contactLabel }}</small>{{ headerCopy.contactAction }}</div>
       </ButtonLink>
     </div>

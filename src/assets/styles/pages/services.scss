@@ -26,8 +26,9 @@
     position: relative;
     padding-left: 32px;
   }
-  .legal-grid li:before {
-    content: "✓";
+  .service-check {
+    display: grid;
+    place-items: center;
     position: absolute;
     top: 3px;
     left: 0;

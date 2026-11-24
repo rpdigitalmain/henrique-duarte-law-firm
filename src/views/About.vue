@@ -1,4 +1,5 @@
 <script setup>
+import Icon from '../components/ui/Icon.vue'
 import PageHero from '../components/shared/PageHero.vue'
 import { about } from '../data/pages/about'
 import { consultationTools } from '../data/shared/consultations'
@@ -28,7 +29,7 @@ defineOptions({ name: 'AboutPage' })
     <div class="wrap">
       <div class="principles">
         <article v-for="{ title, description } in about.principles" :key="title" v-reveal>
-          <span aria-hidden="true">{{ about.principleSymbol }}</span>
+          <span aria-hidden="true"><Icon name="principle" /></span>
           <div>
             <h3>{{ title }}</h3>
             <p>{{ description }}</p>

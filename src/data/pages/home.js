@@ -4,17 +4,17 @@ export const home = {
   features: [
     {
       title: "Direct communication",
-      symbol: "◎",
+      icon: "conversation",
       description: "You’ll speak with me from the first meeting through follow-up.",
     },
     {
       title: "Read through documents together",
-      symbol: "◇",
+      icon: "document",
       description: "We lay the document on the table and go over the parts you have questions about.",
     },
     {
       title: "Next steps in writing",
-      symbol: "☏",
+      icon: "steps",
       description: "You’ll leave with a summary of what we discussed and what still needs attention.",
     },
   ],

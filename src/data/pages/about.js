@@ -16,7 +16,6 @@ export const about = {
       "At the end of each meeting, I return to that notebook habit and write down what we decided.",
     ],
   },
-  principleSymbol: "◇",
   principles: [
     {
       title: "Time to listen",

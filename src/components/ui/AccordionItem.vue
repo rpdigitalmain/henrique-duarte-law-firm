@@ -1,4 +1,5 @@
 <script setup>
+import Icon from './Icon.vue'
 defineProps({
   summary: { type: String, required: true },
 })
@@ -6,7 +7,7 @@ defineProps({
 
 <template>
   <details>
-    <summary>{{ summary }}</summary>
+    <summary>{{ summary }}<span class="faq-toggle"><Icon name="expand" /></span></summary>
     <slot />
   </details>
 </template>

@@ -1,4 +1,5 @@
 <script setup>
+import Icon from '../components/ui/Icon.vue'
 import { RouterLink } from 'vue-router'
 import Hero from '../components/home/Hero.vue'
 import Scenarios from '../components/home/Scenarios.vue'
@@ -17,8 +18,8 @@ defineOptions({ name: 'HomePage' })
   <Hero />
   <section class="features pad">
     <div class="wrap feature-list">
-      <article v-for="{ title, symbol, description } in home.features" :key="title" v-reveal>
-        <i>{{ symbol }}</i>
+      <article v-for="{ title, icon, description } in home.features" :key="title" v-reveal>
+        <i><Icon :name="icon" /></i>
         <div>
           <h3>{{ title }}</h3>
           <p>{{ description }}</p>
@@ -64,7 +65,7 @@ defineOptions({ name: 'HomePage' })
       <div class="area-grid">
         <template v-for="{ category, items } in services" :key="category">
           <article v-for="{ title, description } in items" :key="title" v-reveal>
-            <i aria-hidden="true">?</i>
+            <i aria-hidden="true"><Icon name="service" /></i>
             <div>
               <small>{{ category }}</small>
               <h3>{{ title }}</h3>

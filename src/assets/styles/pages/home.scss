@@ -48,7 +48,7 @@ figcaption {
 
 figcaption small {
   margin-top: 7px;
-  font: 14px Inter,Arial,sans-serif;
+  font: 14px "Inter Variable",Arial,sans-serif;
 }
 
 .reviews {
@@ -184,7 +184,7 @@ figcaption small {
   border: 1px solid var(--line);
   color: var(--accent);
   border-radius: 8px;
-  font: 22px Urbanist;
+  font: 22px Urbanist,"Urbanist Local";
 }
 
 .office {
@@ -199,7 +199,7 @@ figcaption small {
   top: 0;
   color: transparent;
   -webkit-text-stroke: 1px #d5d5d5;
-  font: 200 clamp(90px,10vw,196px) Urbanist;
+  font: 200 clamp(90px,10vw,196px) Urbanist,"Urbanist Local";
 }
 
 .office .two {
@@ -358,7 +358,7 @@ figcaption small {
 }
 
 .stats dd {
-  font: 560 clamp(30px,3vw,42px)/1 Urbanist;
+  font: 560 clamp(30px,3vw,42px)/1 Urbanist,"Urbanist Local";
   margin: 0;
 }
 
