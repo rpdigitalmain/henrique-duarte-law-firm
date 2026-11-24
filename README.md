@@ -1,7 +1,7 @@
 # Henrique Duarte Law Firm
 
+[![CI](https://github.com/rpdigitalmain/henrique-duarte-law-firm/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rpdigitalmain/henrique-duarte-law-firm/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-
 ![Vue 3](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white)
 ![Node.js 24](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)
 ![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)

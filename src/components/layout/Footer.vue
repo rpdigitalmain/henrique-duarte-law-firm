@@ -1,6 +1,9 @@
 <script setup>
 import { RouterLink } from 'vue-router'
-import { links, site } from '../../data/site'
+import { links } from '../../data/site/navigation'
+import { site, siteTitle } from '../../data/site/site'
+import { footer } from '../../data/site/layout'
+import ImagePlaceholder from '../ui/ImagePlaceholder.vue'
 
 defineOptions({ name: 'SiteFooter' })
 </script>
@@ -9,25 +12,25 @@ defineOptions({ name: 'SiteFooter' })
   <footer>
     <div class="wrap footer-grid">
       <div v-reveal>
-        <img class="logo" src="../../assets/images/placeholder.svg" alt="">
-        <p>{{ site.name }} | Family law and contracts. Fictional profile for demonstration purposes.</p>
+        <ImagePlaceholder class="logo" />
+        <p>{{ site.name }} | {{ footer.description }}</p>
       </div>
-      <nav v-reveal aria-label="Footer navigation">
-        <h3>Navigation</h3>
+      <nav v-reveal :aria-label="footer.navigationLabel">
+        <h3>{{ footer.navigationTitle }}</h3>
         <RouterLink v-for="{ to, label } in links" :key="to" :to="to">{{ label }}</RouterLink>
       </nav>
       <div v-reveal>
-        <h3>Contact</h3>
+        <h3>{{ footer.contactTitle }}</h3>
         <p>{{ site.location }}</p>
-        <p>Consultations by appointment</p>
+        <p>{{ footer.appointment }}</p>
         <div class="map-mini">
-          <img src="../../assets/images/placeholder.svg" alt="">
-          <small>Office location</small>
+          <ImagePlaceholder />
+          <small>{{ footer.locationLabel }}</small>
         </div>
       </div>
     </div>
     <div class="bottom">
-      <div class="wrap">© {{ new Date().getFullYear() }} {{ site.name }} — Law Practice</div>
+      <div class="wrap">© {{ new Date().getFullYear() }} {{ siteTitle }}</div>
     </div>
   </footer>
 </template>

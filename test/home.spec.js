@@ -47,6 +47,24 @@ test('opens the mobile menu and reaches contact from WhatsApp', async ({ page })
   await page.getByRole('link', { name: 'WhatsApp - go to contact' }).click()
   await expect(page).toHaveURL('/contact#contact')
   await expect(page.locator('.page-head')).toHaveClass(/is-scrolled/)
+
+  const name = page.getByRole('textbox', { name: 'Name', exact: true })
+  await expect(name).toHaveAttribute('required', '')
+  await name.fill('Taylor')
+  await expect(name).toHaveValue('Taylor')
+
+  const phone = page.getByRole('textbox', { name: 'Phone' })
+  await expect(phone).toHaveAttribute('type', 'tel')
+
+  const topic = page.getByRole('combobox', { name: 'Topic' })
+  await expect(topic).toHaveValue('')
+  await topic.selectOption({ label: 'Contracts and agreements' })
+  await expect(topic).toHaveValue('Contracts and agreements')
+
+  const message = page.getByRole('textbox', { name: 'Message' })
+  await message.fill('I would like to discuss a service agreement.')
+  await expect(message).toHaveValue('I would like to discuss a service agreement.')
+
   await expect(page.getByRole('button', { name: 'Send' })).toBeDisabled()
 })
 
