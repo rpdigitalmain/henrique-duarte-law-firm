@@ -8,7 +8,7 @@ export const contact = {
 
 export const contactForm = {
   title: 'Contact request',
-  description: 'Choose the topic that best fits your question.',
+  description: 'Choose a topic and use sample information only.',
   name: 'Name',
   phone: 'Phone',
   topic: 'Topic',

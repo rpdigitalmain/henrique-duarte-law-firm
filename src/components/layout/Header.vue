@@ -55,7 +55,7 @@ onUnmounted(() => {
 <template>
   <header ref="header" class="page-head" :class="{ 'is-scrolled': scrolled }">
     <div class="topline">
-      <div class="wrap">{{ site.city }} · {{ site.attendance }}</div>
+      <div class="wrap">{{ headerCopy.demoLabel }} · {{ site.city }} · {{ site.attendance }}</div>
     </div>
     <div class="wrap navline">
       <RouterLink :to="homeLink.to" :aria-label="homeLink.label" @click="open = false">

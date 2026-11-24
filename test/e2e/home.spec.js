@@ -1,27 +1,21 @@
 import { expect, test } from '@playwright/test'
-import { imageBaseUrl, images } from '../../src/data/site/images.js'
+import { imageBaseUrl } from '../../src/data/site/images.js'
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://fonts.googleapis.com/**', route => route.abort())
   await page.route(imageBaseUrl + '/**', route => route.abort())
 })
 
-test('loads an available bucket image and uses the local placeholder for missing images', async ({ page }) => {
-  const heroUrl = imageBaseUrl + '/' + images.hero
-  await page.route(heroUrl, route => route.fulfill({
-    contentType: 'image/svg+xml',
-    body: '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8"/></svg>',
-  }))
-  await page.route(imageBaseUrl + '/' + images.contact, route => route.fulfill({ status: 404 }))
+test('uses local placeholders in the default build', async ({ page }) => {
+  const remoteRequests = []
+  page.on('request', request => {
+    if (request.url().startsWith(imageBaseUrl + '/')) remoteRequests.push(request.url())
+  })
 
   await page.goto('/')
-  const hero = page.locator('.hero-image')
-  await expect(hero).toHaveAttribute('src', heroUrl)
-  await expect(hero).toHaveJSProperty('naturalWidth', 8)
-
-  const map = page.locator('.map-image')
-  await expect(map).toHaveAttribute('src', /^(data:image\/svg\+xml|\/assets\/placeholder[-.])/)
-  await expect(map).toHaveJSProperty('naturalWidth', 320)
+  await expect(page.locator('.hero-image')).toHaveJSProperty('naturalWidth', 320)
+  await expect(page.locator('.map-image')).toHaveJSProperty('naturalWidth', 320)
+  expect(remoteRequests).toEqual([])
 })
 
 test('changes the home highlight and follows its link', async ({ page }) => {

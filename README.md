@@ -24,10 +24,10 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173). Source files are in `src/`. Vite copies static files from `public/` into the build as-is.
 
-The public image bucket and its image filenames are configured in
-`src/data/site/images.js`. Upload files using the listed object names or update
-their paths in that file. The site displays the bundled placeholder when an
-image is missing or fails to load.
+The site uses bundled placeholders by default. To use images from the public
+bucket, upload the assets using the object names in `src/data/site/images.js`
+and enable `remoteImagesEnabled` in that file. Missing images use the bundled
+placeholder.
 
 ## Build and preview
 

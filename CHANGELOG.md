@@ -6,19 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-24
+
 ### Added
 
-- Initial Vue 3, Vite, and ESLint setup.
-- Six pages built with Vue Router and shared components for navigation, contact, and frequently asked questions.
-- A floating WhatsApp button, a sticky header, and scroll reveal animations.
-- Docker Compose configuration and an Nginx production image.
-- GitHub Actions workflow for lint, build, and end-to-end tests.
-- Playwright coverage for navigation, the FAQ, and the mobile menu using Chromium and the production build in CI.
-- Local CI configuration for `act`.
-
-### Changed
-
-- Replaced Tailwind CSS with Sass organized into base, layout, component, and page styles.
-- Translated the site, documentation, and primary URLs into English.
-
-[Unreleased]: #unreleased
+- Six responsive pages built with Vue 3, Vue Router, Vite, and Sass.
+- A featured carousel, office gallery, expandable FAQ, and demonstration contact form.
+- A sticky header, mobile navigation, a floating WhatsApp shortcut, and scroll animations with reduced-motion support.
+- Shared design tokens, local image placeholders, and configurable image sources.
+- A production Nginx image, Docker Compose configuration, and local CI support through act.
+- GitHub Actions workflows for lint, build, unit tests, end-to-end tests, and Lighthouse performance checks.

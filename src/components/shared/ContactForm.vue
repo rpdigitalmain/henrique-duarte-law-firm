@@ -10,7 +10,7 @@ const topic = ref('')
 </script>
 
 <template>
-  <form @submit.prevent>
+  <form autocomplete="off" @submit.prevent>
     <h3>{{ contactForm.title }}</h3>
     <p>{{ contactForm.description }}</p>
     <div class="fields">
