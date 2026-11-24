@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test'
 
+test.beforeEach(async ({ page }) => {
+  // Exercise the local font fallback without depending on Google Fonts in CI.
+  await page.route('https://fonts.googleapis.com/**', route => route.abort())
+})
+
 test('changes the home highlight and follows its link', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')

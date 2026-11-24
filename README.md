@@ -68,8 +68,8 @@ Playwright starts the Vite development server locally and runs the tests in `tes
 With Docker running, execute these commands from the repository root.
 
 ```sh
-act push -j checks --matrix os:ubuntu-latest
-act pull_request -j checks --matrix os:ubuntu-latest
+act push -j checks
+act pull_request -j checks
 ```
 
 The `.actrc` file maps the `ubuntu-latest` runner to the `catthehacker/ubuntu:act-24.04` image. On the first run, `act` downloads that image.

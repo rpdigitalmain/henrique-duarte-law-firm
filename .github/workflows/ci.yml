@@ -73,9 +73,22 @@ jobs:
         if: runner.os == 'Linux' && matrix.node == '24.12.0'
         run: npm audit --audit-level=high --omit=dev
 
-      - name: Build Docker image
+      - name: Build and start production container
+        id: container
         if: runner.os == 'Linux' && matrix.node == '24.12.0'
-        run: docker build -t henrique-duarte-law-firm:ci .
+        env:
+          HOST_PORT: '0'
+        run: docker compose up --build --wait --wait-timeout 60
+
+      - name: Check Nginx and a direct frontend route
+        if: steps.container.outcome == 'success'
+        run: |
+          docker compose exec -T app nginx -t
+          docker compose exec -T app wget -qO- http://127.0.0.1:8080/about | grep -F '<div id="app">'
+
+      - name: Stop production container
+        if: always() && (steps.container.outcome == 'success' || steps.container.outcome == 'failure')
+        run: docker compose down
 
   dependency-review:
     name: Review dependency changes

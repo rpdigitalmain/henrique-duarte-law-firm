@@ -1,5 +1,10 @@
 services:
   app:
     build: .
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
     ports:
       - "127.0.0.1:${HOST_PORT:-8080}:8080"
