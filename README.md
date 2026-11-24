@@ -57,7 +57,7 @@ npm run lint
 npm run build
 ```
 
-ESLint checks JavaScript files and Vue components. GitHub Actions runs lint, unit tests, the build, and end-to-end tests on Windows and Linux for pull requests and for pushes to `main` and `develop`. The matrix covers Node.js 22.18.0 and 24.12.0. Linux also checks production dependencies and builds the Docker image. Pull requests include dependency review.
+ESLint checks JavaScript files and Vue components. GitHub Actions runs lint, unit tests, the build, and end-to-end tests on Windows and Linux for pull requests and for pushes to `main` and `develop`. The matrix covers Node.js 22.18.0 and 24.12.0. A dedicated Linux security job audits production dependencies and checks the Nginx container. Pull requests include dependency review.
 
 ### End-to-end tests
 
@@ -93,6 +93,7 @@ With Docker running, execute these commands from the repository root.
 ```sh
 act push -j checks
 act pull_request -j checks
+act push -j security
 ```
 
 The `.actrc` file maps the `ubuntu-latest` runner to the `catthehacker/ubuntu:act-24.04` image. On the first run, `act` downloads that image.

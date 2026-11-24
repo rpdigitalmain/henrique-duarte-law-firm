@@ -35,6 +35,7 @@
 @media (max-width: breakpoints.$tablet) {
   .menu-toggle {
     display: block;
+    min-height: 44px;
     background: var(--transparent);
     border: 1px solid var(--border-on-dark-strong);
     border-radius: 5px;
@@ -50,8 +51,18 @@
     top: 100%;
     left: 0;
     right: 0;
-    padding: 24px;
+    max-height: calc(100vh - var(--header-height, 0px));
+    max-height: calc(100dvh - var(--header-height, 0px));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    gap: 8px;
+    padding: 12px 24px;
     background: var(--accent);
+  }
+  .navline nav.open a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
 
