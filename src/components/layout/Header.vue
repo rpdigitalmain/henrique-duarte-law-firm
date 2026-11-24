@@ -1,7 +1,14 @@
 <script setup>
+import { images } from '../../data/site/images'
+import Icon from '../ui/Icon.vue'
 import { onMounted, onUnmounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { links, site } from '../../data/site'
+import { header as headerCopy } from '../../data/site/layout'
+import { homeLink, links } from '../../data/site/navigation'
+import { site } from '../../data/site/site'
+import Button from '../ui/Button.vue'
+import ButtonLink from '../ui/ButtonLink.vue'
+import SiteImage from '../ui/SiteImage.vue'
 
 defineOptions({ name: 'SiteHeader' })
 
@@ -48,24 +55,24 @@ onUnmounted(() => {
 <template>
   <header ref="header" class="page-head" :class="{ 'is-scrolled': scrolled }">
     <div class="topline">
-      <div class="wrap">{{ site.city }} · {{ site.attendance }}</div>
+      <div class="wrap">{{ headerCopy.demoLabel }} · {{ site.city }} · {{ site.attendance }}</div>
     </div>
     <div class="wrap navline">
-      <RouterLink to="/" aria-label="Home" @click="open = false">
-        <img src="../../assets/images/placeholder.svg" alt="">
+      <RouterLink :to="homeLink.to" :aria-label="homeLink.label" @click="open = false">
+        <SiteImage :file="images.logo" />
       </RouterLink>
-      <button ref="toggle" class="menu-toggle" type="button" :aria-expanded="open" aria-controls="main-navigation" @click="open = !open">
-        Menu
-      </button>
-      <nav id="main-navigation" aria-label="Main navigation" :class="{ open }">
+      <Button ref="toggle" class="menu-toggle" :aria-expanded="open" aria-controls="main-navigation" @click="open = !open">
+        {{ headerCopy.menu }}
+      </Button>
+      <nav id="main-navigation" :aria-label="headerCopy.navigationLabel" :class="{ open }">
         <RouterLink v-for="{ to, label } in links" :key="to" :to="to" @click="open = false">
           {{ label }}
         </RouterLink>
       </nav>
-      <RouterLink class="phone" to="/contact" @click="open = false">
-        <span aria-hidden="true">?</span>
-        <div><small>Contact</small>Schedule a consultation</div>
-      </RouterLink>
+      <ButtonLink class="phone" to="/contact" @click="open = false">
+        <span aria-hidden="true"><Icon name="phone" /></span>
+        <div><small>{{ headerCopy.contactLabel }}</small>{{ headerCopy.contactAction }}</div>
+      </ButtonLink>
     </div>
   </header>
 </template>

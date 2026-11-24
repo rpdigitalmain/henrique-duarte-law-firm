@@ -1,5 +1,7 @@
 <script setup>
 import { RouterLink, useRoute } from 'vue-router'
+import { breadcrumbLabel } from '../../data/site/layout'
+import { homeLink } from '../../data/site/navigation'
 
 defineProps({
   label: { type: String, required: true },
@@ -13,8 +15,8 @@ const route = useRoute()
 <template>
   <section class="page-hero">
     <div v-reveal class="wrap">
-      <nav aria-label="Breadcrumb">
-        <RouterLink to="/">Home</RouterLink> &gt; {{ route.meta.title }}
+      <nav :aria-label="breadcrumbLabel">
+        <RouterLink :to="homeLink.to">{{ homeLink.label }}</RouterLink> &gt; {{ route.meta.title }}
       </nav>
       <b>{{ label }}</b>
       <h1>{{ title }}</h1>

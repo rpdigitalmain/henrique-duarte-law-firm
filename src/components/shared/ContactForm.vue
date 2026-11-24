@@ -1,19 +1,28 @@
+<script setup>
+import { ref } from 'vue'
+import { contactForm } from '../../data/shared/contact'
+import Button from '../ui/Button.vue'
+import SelectInput from '../ui/SelectInput.vue'
+import TextArea from '../ui/TextArea.vue'
+import TextInput from '../ui/TextInput.vue'
+
+const topic = ref('')
+</script>
+
 <template>
-  <form @submit.prevent>
-    <h3>Contact request</h3>
-    <p>Choose the topic that best fits your question.</p>
+  <form autocomplete="off" @submit.prevent>
+    <h3>{{ contactForm.title }}</h3>
+    <p>{{ contactForm.description }}</p>
     <div class="fields">
-      <input required name="name" aria-label="Name" placeholder="Name">
-      <input required name="phone" type="tel" aria-label="Phone" placeholder="Phone">
-      <select name="topic" required aria-label="Topic">
-        <option value="">Topic</option>
-        <option>Family and parenting arrangements</option>
-        <option>Contracts and agreements</option>
-      </select>
-      <textarea name="message" aria-label="Message" placeholder="Message">
-      </textarea>
+      <TextInput required name="name" :aria-label="contactForm.name" :placeholder="contactForm.name" />
+      <TextInput required name="phone" type="tel" :aria-label="contactForm.phone" :placeholder="contactForm.phone" />
+      <SelectInput v-model="topic" name="topic" required :aria-label="contactForm.topic">
+        <option value="">{{ contactForm.topic }}</option>
+        <option v-for="option in contactForm.topics" :key="option">{{ option }}</option>
+      </SelectInput>
+      <TextArea name="message" :aria-label="contactForm.message" :placeholder="contactForm.message" />
     </div>
-    <button type="button" disabled>Send</button>
-    <small>Demo form. Submission is disabled.</small>
+    <Button disabled>{{ contactForm.submit }}</Button>
+    <small>{{ contactForm.demoNote }}</small>
   </form>
 </template>

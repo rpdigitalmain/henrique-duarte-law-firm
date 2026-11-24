@@ -1,32 +1,34 @@
 <script setup>
+import { images } from '../data/site/images'
 import PageHero from '../components/shared/PageHero.vue'
+import { gallery } from '../data/pages/gallery'
+import SiteImage from '../components/ui/SiteImage.vue'
+import SectionLabel from '../components/ui/SectionLabel.vue'
 
 defineOptions({ name: 'GalleryPage' })
 </script>
 
 <template>
-  <PageHero label="My office" title="A place to talk things through" intro="Take a look around the office and see how I set up each space for visitors." />
+  <PageHero v-bind="gallery.hero" />
   <section class="pad" aria-labelledby="office-tour">
     <div class="office-gallery">
       <div v-reveal class="gallery-cover">
-        <img src="../assets/images/placeholder.svg" alt="">
-        <h2 id="office-tour">Inside the office</h2>
+        <SiteImage :file="images.gallery[0]" />
+        <h2 id="office-tour">{{ gallery.tourTitle }}</h2>
       </div>
-      <img v-reveal src="../assets/images/placeholder.svg" alt="">
-      <img v-reveal src="../assets/images/placeholder.svg" alt="">
-      <img v-reveal class="gallery-wide" src="../assets/images/placeholder.svg" alt="">
+      <SiteImage :file="images.gallery[1]" v-reveal />
+      <SiteImage :file="images.gallery[2]" v-reveal />
+      <SiteImage :file="images.gallery[3]" v-reveal class="gallery-wide" />
     </div>
   </section>
   <section class="paper pad">
     <div class="space-info">
       <div v-reveal>
-        <span class="label">The space</span>
-        <h2>It all starts at the meeting table.</h2>
+        <SectionLabel>{{ gallery.space.label }}</SectionLabel>
+        <h2>{{ gallery.space.title }}</h2>
       </div>
       <div v-reveal>
-        <p>I chose a table wide enough to lay out a contract and take notes side by side.</p>
-        <p>One shelf holds the notebooks, folders, and paper I use to draw timelines.</p>
-        <p>For video consultations, I use a private room and share the document on screen so we can read it together.</p>
+        <p v-for="paragraph in gallery.space.paragraphs" :key="paragraph">{{ paragraph }}</p>
       </div>
     </div>
   </section>

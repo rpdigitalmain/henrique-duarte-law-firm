@@ -2,27 +2,155 @@ name: CI
 
 on:
   push:
-    branches:
-      - main
-      - develop
+    branches: [main, develop]
   pull_request:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   checks:
+    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: ['22.18.0', '24.12.0']
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm run test:unit
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Install Chromium and Linux dependencies
+        if: runner.os == 'Linux'
+        run: npx playwright install --with-deps chromium
+
+      - name: Install Chromium on Windows
+        if: runner.os == 'Windows'
+        run: npx playwright install chromium
+
+      - name: Test production bundle
+        id: e2e
+        env:
+          PLAYWRIGHT_JUNIT_OUTPUT_FILE: ${{ runner.temp }}/henrique-duarte-e2e.xml
+        run: npm run test:e2e -- --reporter=list,junit
+
+      - name: Upload test report
+        if: always() && !cancelled() && !env.ACT && steps.e2e.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: playwright-${{ matrix.os }}-node-${{ matrix.node }}
+          path: ${{ runner.temp }}/henrique-duarte-e2e.xml
+          if-no-files-found: warn
+          retention-days: 7
+
+  security:
+    name: Production security checks
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24.12.0'
+
+      - name: Build and start production container
+        id: container
+        env:
+          HOST_PORT: '0'
+        run: docker compose up --build --wait --wait-timeout 60
+
+      - name: Check Nginx and a direct frontend route
+        if: steps.container.outcome == 'success'
+        run: |
+          docker compose exec -T app nginx -t
+          docker compose exec -T app wget -qO- http://127.0.0.1:8080/about | grep -F '<div id="app">'
+          docker compose exec -T app wget -S -O /dev/null http://127.0.0.1:8080/about 2>&1 | grep -i 'Cache-Control: no-cache'
+          asset=$(docker compose exec -T app find /usr/share/nginx/html/assets -name 'index-*.js')
+          asset=${asset##*/}
+          headers=$(docker compose exec -T app wget -S -O /dev/null --header 'Accept-Encoding: gzip' "http://127.0.0.1:8080/assets/$asset" 2>&1)
+          grep -Fi 'Cache-Control: public, max-age=31536000, immutable' <<< "$headers"
+          grep -Fi 'Content-Encoding: gzip' <<< "$headers"
+
+      - name: Run Nginx security checks
+        if: ${{ !cancelled() && steps.container.outcome == 'success' }}
+        run: npm run test:security
+
+      - name: Stop production container
+        if: always() && (steps.container.outcome == 'success' || steps.container.outcome == 'failure')
+        run: docker compose down
+
+      - name: Audit production dependencies
+        if: ${{ !cancelled() }}
+        run: npm audit --audit-level=high --omit=dev
+
+  performance:
+    name: Lighthouse mobile performance
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
-          node-version: '24'
+          node-version: '24.12.0'
           cache: npm
       - run: npm ci
-      - run: npm run lint
-      - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - run: npm run test:performance
+      - name: Upload Lighthouse reports
+        if: always() && !cancelled() && !env.ACT
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: lighthouse-mobile
+          path: .lighthouseci/reports/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+
+  dependency-review:
+    name: Review dependency changes
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+
+      - name: Review dependency changes
+        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294
+        with:
+          fail-on-severity: high
+          fail-on-scopes: runtime, development

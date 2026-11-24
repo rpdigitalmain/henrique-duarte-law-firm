@@ -1,0 +1,164 @@
+@use "../base/breakpoints";
+
+.topline {
+  background: var(--header-overlay);
+  border-bottom: 1px solid var(--border-on-dark);
+  padding: 9px 0;
+  font-size: 12px;
+}
+
+.navline,.navline nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.navline {
+  height: 96px;
+}
+
+.navline img {
+  height: 56px;
+  width: 96px;
+  object-fit: contain;
+}
+
+.navline nav {
+  font-size: 14px;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: breakpoints.$tablet) {
+  .menu-toggle {
+    display: block;
+    min-height: 44px;
+    background: var(--transparent);
+    border: 1px solid var(--border-on-dark-strong);
+    border-radius: 5px;
+    color: var(--white);
+    padding: 8px 16px;
+  }
+  .navline nav {
+    display: none;
+  }
+  .navline nav.open {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - var(--header-height, 0px));
+    max-height: calc(100dvh - var(--header-height, 0px));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    gap: 8px;
+    padding: 12px 24px;
+    background: var(--accent);
+  }
+  .navline nav.open a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 540px) {
+  .topline {
+    font-size: 10px;
+  }
+  .navline {
+    height: 72px;
+  }
+}
+
+.phone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.phone small {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .17em;
+}
+
+.page-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--white);
+}
+
+.page-head.is-scrolled {
+  box-shadow: 0 4px 16px var(--shadow-light);
+}
+
+html {
+  scroll-padding-top: var(--header-height,0px);
+}
+
+.page-head .topline {
+  background: var(--white);
+  color: var(--muted);
+  border-color: var(--line);
+  padding: 11px 0;
+}
+
+.page-head nav [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--accent);
+}
+
+.phone {
+  line-height: 1.2;
+}
+
+.phone>span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--accent);
+  color: var(--white);
+}
+
+@media (max-width: 1000px) {
+  .navline nav {
+    gap: 14px;
+  }
+  .phone {
+    font-size: 14px;
+  }
+  .navline {
+    gap: 12px;
+  }
+}
+
+@media (max-width: breakpoints.$tablet) {
+  .page-head .menu-toggle {
+    color: var(--accent);
+    border-color: var(--line);
+    margin-left: auto;
+  }
+  .page-head .navline nav.open {
+    color: var(--white);
+  }
+}
+
+@media(max-width:560px) {
+  .phone {
+    display: none;
+  }
+}
+
+@media(max-width:560px) {
+  .topline .wrap {
+    font-size: 10px;
+  }
+}

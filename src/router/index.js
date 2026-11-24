@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { site, links } from '../data/site'
+import { homeLink, links } from '../data/site/navigation'
+import { siteTitle } from '../data/site/site'
 import Home from '../views/Home.vue'
 import Services from '../views/Services.vue'
 import About from '../views/About.vue'
@@ -8,7 +9,7 @@ import Faq from '../views/Faq.vue'
 import Contact from '../views/Contact.vue'
 
 const routes = [
-  { path: '/', alias: '/index.html', name: 'home', component: Home, meta: { title: 'Home' } },
+  { path: homeLink.to, alias: '/index.html', name: 'home', component: Home, meta: { title: homeLink.label } },
   ...[
     [Services, '/servicos'],
     [About, '/sobre'],
@@ -49,7 +50,7 @@ const router = createRouter({
 })
 
 router.afterEach((to, from, failure) => {
-  if (!failure) document.title = `${to.meta.title} | ${site.name} — Law Practice`
+  if (!failure) document.title = `${to.meta.title} | ${siteTitle}`
 })
 
 export default router
