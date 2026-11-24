@@ -1,7 +1,8 @@
 <script setup>
+import { images } from '../data/site/images'
 import PageHero from '../components/shared/PageHero.vue'
 import { gallery } from '../data/pages/gallery'
-import ImagePlaceholder from '../components/ui/ImagePlaceholder.vue'
+import SiteImage from '../components/ui/SiteImage.vue'
 import SectionLabel from '../components/ui/SectionLabel.vue'
 
 defineOptions({ name: 'GalleryPage' })
@@ -12,12 +13,12 @@ defineOptions({ name: 'GalleryPage' })
   <section class="pad" aria-labelledby="office-tour">
     <div class="office-gallery">
       <div v-reveal class="gallery-cover">
-        <ImagePlaceholder />
+        <SiteImage :file="images.gallery[0]" />
         <h2 id="office-tour">{{ gallery.tourTitle }}</h2>
       </div>
-      <ImagePlaceholder v-reveal />
-      <ImagePlaceholder v-reveal />
-      <ImagePlaceholder v-reveal class="gallery-wide" />
+      <SiteImage :file="images.gallery[1]" v-reveal />
+      <SiteImage :file="images.gallery[2]" v-reveal />
+      <SiteImage :file="images.gallery[3]" v-reveal class="gallery-wide" />
     </div>
   </section>
   <section class="paper pad">

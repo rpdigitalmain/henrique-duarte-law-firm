@@ -1,4 +1,5 @@
 <script setup>
+import { images } from '../data/site/images'
 import Icon from '../components/ui/Icon.vue'
 import { RouterLink } from 'vue-router'
 import Hero from '../components/home/Hero.vue'
@@ -8,7 +9,7 @@ import { home } from '../data/pages/home'
 import { consultationSteps, consultationTools } from '../data/shared/consultations'
 import { services } from '../data/shared/services'
 import { site } from '../data/site/site'
-import ImagePlaceholder from '../components/ui/ImagePlaceholder.vue'
+import SiteImage from '../components/ui/SiteImage.vue'
 import SectionLabel from '../components/ui/SectionLabel.vue'
 
 defineOptions({ name: 'HomePage' })
@@ -30,7 +31,7 @@ defineOptions({ name: 'HomePage' })
   <section class="office pad paper" id="about">
     <div class="wrap two">
       <div v-reveal class="office-photo">
-        <ImagePlaceholder />
+        <SiteImage :file="images.office" />
         <b>{{ site.city }}</b>
       </div>
       <div v-reveal>
@@ -47,8 +48,8 @@ defineOptions({ name: 'HomePage' })
       <p>{{ home.background.intro }}</p>
     </div>
     <div class="partner-grid">
-      <article v-for="{ title, label, description } in home.background.chapters" :key="title" v-reveal>
-        <ImagePlaceholder />
+      <article v-for="({ title, label, description }, index) in home.background.chapters" :key="title" v-reveal>
+        <SiteImage :file="images.chapters[index]" />
         <div>
           <h3>{{ title }}</h3>
           <small>{{ label }}</small>
@@ -89,7 +90,7 @@ defineOptions({ name: 'HomePage' })
           </div>
         </dl>
       </div>
-      <ImagePlaceholder v-reveal />
+      <SiteImage :file="images.consultations" v-reveal />
     </div>
   </section>
   <section class="steps pad paper">
@@ -105,7 +106,7 @@ defineOptions({ name: 'HomePage' })
           </li>
         </ol>
       </div>
-      <ImagePlaceholder v-reveal />
+      <SiteImage :file="images.process" v-reveal />
     </div>
   </section>
   <section class="team wrap" id="tools">
@@ -113,8 +114,8 @@ defineOptions({ name: 'HomePage' })
     <h2>{{ home.tools.title }}</h2>
     <p class="team-intro">{{ home.tools.intro }}</p>
     <div class="people">
-      <figure v-for="{ title, label } in consultationTools" :key="title" v-reveal>
-        <ImagePlaceholder />
+      <figure v-for="({ title, label }, index) in consultationTools" :key="title" v-reveal>
+        <SiteImage :file="images.tools[index]" />
         <figcaption>
           {{ title }}
           <small>{{ label }}</small>

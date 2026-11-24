@@ -2,7 +2,7 @@ const city = 'Belo Horizonte'
 const region = 'Minas Gerais'
 
 export const site = {
-  name: 'Helena Valença',
+  name: 'Henrique Duarte',
   city,
   region,
   practice: 'Law Practice',

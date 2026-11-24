@@ -1,4 +1,4 @@
-@use "../base/tokens";
+@use "../base/breakpoints";
 
 .questions {
   background: var(--paper);
@@ -46,7 +46,7 @@ summary::-webkit-details-marker {
 
 details[open] .faq-toggle {
   background: var(--accent);
-  color: white;
+  color: var(--white);
 }
 
 details p {
@@ -54,7 +54,7 @@ details p {
   line-height: 1.75;
 }
 
-@media (max-width: tokens.$tablet) {
+@media (max-width: breakpoints.$tablet) {
   .questions {
     padding-block: 64px;
   }
@@ -82,7 +82,7 @@ details p {
   .accordions p a {
     text-decoration: underline;
   }
-  @media (max-width: tokens.$tablet) {
+  @media (max-width: breakpoints.$tablet) {
     .faq-layout {
       grid-template-columns: 1fr;
     }

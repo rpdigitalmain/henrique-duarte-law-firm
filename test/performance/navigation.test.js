@@ -6,6 +6,7 @@ import { URL } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { chromium } from '@playwright/test'
 import { preview } from 'vite'
+import { imageBaseUrl } from '../../src/data/site/images.js'
 
 const budgets = { script: 85_000, style: 8_000, headingMs: 2_000 }
 const routes = ['/', '/services', '/about', '/gallery', '/faq', '/contact']
@@ -31,6 +32,7 @@ async function measure(route) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
   try {
     await context.route('https://fonts.googleapis.com/**', request => request.abort())
+    await context.route(imageBaseUrl + '/**', request => request.abort())
     const page = await context.newPage()
     const response = await page.goto(baseURL + route, { waitUntil: 'commit' })
     assert.equal(response.status(), 200)

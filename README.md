@@ -7,7 +7,7 @@
 ![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
-A law firm website built with Vue 3, Vue Router, Sass, and Vite. The demo features a fictional lawyer. The production image uses Nginx to serve the build.
+A law firm website built with Vue 3, Vue Router, Sass, and Vite. The demo features Henrique Duarte, a fictional lawyer. The production image uses Nginx to serve the build.
 
 ## Requirements
 
@@ -23,6 +23,11 @@ npm run dev
 ```
 
 Open [http://localhost:5173](http://localhost:5173). Source files are in `src/`. Vite copies static files from `public/` into the build as-is.
+
+The public image bucket and its image filenames are configured in
+`src/data/site/images.js`. Upload files using the listed object names or update
+their paths in that file. The site displays the bundled placeholder when an
+image is missing or fails to load.
 
 ## Build and preview
 
@@ -76,7 +81,7 @@ With Chrome installed, run `npm run test:performance` to audit the production Ho
 
 Run `npx playwright install chromium` once, then `npm run test:performance:budgets`.
 The suite builds the site and opens each route three times in fresh Chromium
-contexts at a mobile viewport. It uses self-hosted fonts and an
+contexts at a mobile viewport. It blocks Google Fonts and uses an
 unthrottled local preview. The initial regression budgets are 85 kB of
 JavaScript and 8 kB of CSS (gzip estimates for requested assets), and a
 2-second median from navigation start until the test observes a visible heading.

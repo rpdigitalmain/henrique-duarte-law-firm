@@ -1,4 +1,4 @@
-@use "../base/tokens";
+@use "../base/breakpoints";
 
 .inner {
   .office-gallery,.space-info {
@@ -28,7 +28,7 @@
     aspect-ratio: 2.48;
     border-radius: 10px;
     overflow: hidden;
-    background: #4b4b4b;
+    background: var(--gallery-cover);
   }
   .gallery-cover img {
     filter: grayscale(1) brightness(.58);
@@ -39,7 +39,7 @@
     margin: 0;
     display: grid;
     place-items: center;
-    color: white;
+    color: var(--white);
     text-align: center;
   }
   .office-gallery>.gallery-wide {
@@ -64,7 +64,7 @@
   .space-info p+p {
     margin-top: 18px;
   }
-  @media (max-width: tokens.$tablet) {
+  @media (max-width: breakpoints.$tablet) {
     .space-info {
       grid-template-columns: 1fr;
     }

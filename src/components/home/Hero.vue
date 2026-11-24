@@ -1,6 +1,8 @@
 <script setup>
+import { images } from '../../data/site/images'
 import { computed, ref } from 'vue'
 import { carousel, slides } from '../../data/pages/home'
+import SiteImage from '../ui/SiteImage.vue'
 import ButtonLink from '../ui/ButtonLink.vue'
 import SectionLabel from '../ui/SectionLabel.vue'
 
@@ -13,6 +15,7 @@ const count = (number) => String(number).padStart(2, '0')
 
 <template>
   <section id="intro" class="hero">
+    <SiteImage :file="images.hero" class="hero-image" />
     <div class="wrap">
       <div v-reveal class="hero-copy">
         <SectionLabel>{{ slide.label }}</SectionLabel>

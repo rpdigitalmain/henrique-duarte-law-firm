@@ -1,9 +1,10 @@
 <script setup>
+import { images } from '../../data/site/images'
 import { RouterLink } from 'vue-router'
 import { links } from '../../data/site/navigation'
 import { site, siteTitle } from '../../data/site/site'
 import { footer } from '../../data/site/layout'
-import ImagePlaceholder from '../ui/ImagePlaceholder.vue'
+import SiteImage from '../ui/SiteImage.vue'
 
 defineOptions({ name: 'SiteFooter' })
 </script>
@@ -12,7 +13,7 @@ defineOptions({ name: 'SiteFooter' })
   <footer>
     <div class="wrap footer-grid">
       <div v-reveal>
-        <ImagePlaceholder class="logo" />
+        <SiteImage :file="images.logo" class="logo" />
         <p>{{ site.name }} | {{ footer.description }}</p>
       </div>
       <nav v-reveal :aria-label="footer.navigationLabel">
@@ -24,7 +25,7 @@ defineOptions({ name: 'SiteFooter' })
         <p>{{ site.location }}</p>
         <p>{{ footer.appointment }}</p>
         <div class="map-mini">
-          <ImagePlaceholder />
+          <SiteImage :file="images.contact" />
           <small>{{ footer.locationLabel }}</small>
         </div>
       </div>

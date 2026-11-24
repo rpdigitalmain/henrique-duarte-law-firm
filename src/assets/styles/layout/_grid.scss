@@ -1,4 +1,4 @@
-@use "../base/tokens";
+@use "../base/breakpoints";
 
 .heading {
   text-align: center;
@@ -70,7 +70,7 @@
   }
 }
 
-@media (max-width: tokens.$tablet) {
+@media (max-width: breakpoints.$tablet) {
   .pad {
     padding-block: 66px;
   }

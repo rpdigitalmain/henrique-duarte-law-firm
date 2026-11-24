@@ -1,10 +1,11 @@
 <script setup>
+import { images } from '../data/site/images'
 import Icon from '../components/ui/Icon.vue'
 import PageHero from '../components/shared/PageHero.vue'
 import { about } from '../data/pages/about'
 import { consultationTools } from '../data/shared/consultations'
 import { site } from '../data/site/site'
-import ImagePlaceholder from '../components/ui/ImagePlaceholder.vue'
+import SiteImage from '../components/ui/SiteImage.vue'
 import SectionLabel from '../components/ui/SectionLabel.vue'
 
 defineOptions({ name: 'AboutPage' })
@@ -15,7 +16,7 @@ defineOptions({ name: 'AboutPage' })
   <section class="office pad">
     <div class="wrap two">
       <div v-reveal class="office-photo">
-        <ImagePlaceholder />
+        <SiteImage :file="images.office" />
         <b>{{ site.region }}</b>
       </div>
       <div v-reveal>
@@ -45,8 +46,8 @@ defineOptions({ name: 'AboutPage' })
       <p>{{ about.tools.intro }}</p>
     </div>
     <div class="staff">
-      <article v-for="{ title, label, description } in consultationTools" :key="title" v-reveal>
-        <ImagePlaceholder />
+      <article v-for="({ title, label, description }, index) in consultationTools" :key="title" v-reveal>
+        <SiteImage :file="images.tools[index]" />
         <div>
           <h3>{{ title }}</h3>
           <small>{{ label }}</small>

@@ -1,4 +1,5 @@
 <script setup>
+import { images } from '../../data/site/images'
 import Icon from '../ui/Icon.vue'
 import { onMounted, onUnmounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
@@ -7,7 +8,7 @@ import { homeLink, links } from '../../data/site/navigation'
 import { site } from '../../data/site/site'
 import Button from '../ui/Button.vue'
 import ButtonLink from '../ui/ButtonLink.vue'
-import ImagePlaceholder from '../ui/ImagePlaceholder.vue'
+import SiteImage from '../ui/SiteImage.vue'
 
 defineOptions({ name: 'SiteHeader' })
 
@@ -58,7 +59,7 @@ onUnmounted(() => {
     </div>
     <div class="wrap navline">
       <RouterLink :to="homeLink.to" :aria-label="homeLink.label" @click="open = false">
-        <ImagePlaceholder />
+        <SiteImage :file="images.logo" />
       </RouterLink>
       <Button ref="toggle" class="menu-toggle" :aria-expanded="open" aria-controls="main-navigation" @click="open = !open">
         {{ headerCopy.menu }}

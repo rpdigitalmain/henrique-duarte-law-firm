@@ -1,4 +1,4 @@
-@use "../base/tokens";
+@use "../base/breakpoints";
 
 footer h3 {
   font-size: 24px;
@@ -9,7 +9,7 @@ footer h3 {
 footer {
   position: relative;
   background: var(--accent);
-  color: #fff;
+  color: var(--white);
   overflow: hidden;
 }
 
@@ -18,9 +18,9 @@ footer:before {
   position: absolute;
   bottom: -.29em;
   right: -.12em;
-  font: 200 clamp(90px,11vw,220px) Urbanist;
-  color: transparent;
-  -webkit-text-stroke: 1px #ffffff40;
+  font: 200 clamp(90px,11vw,220px) var(--font-heading);
+  color: var(--transparent);
+  -webkit-text-stroke: 1px var(--decoration-on-dark);
   pointer-events: none;
 }
 
@@ -37,7 +37,7 @@ footer:before {
 }
 
 footer p,footer nav a,footer .footer-grid>div>a {
-  color: #d6d6d6;
+  color: var(--muted-on-dark);
   font-size: 15px;
 }
 
@@ -56,7 +56,7 @@ footer h3 {
 
 .map-mini {
   display: block;
-  border: 1px solid #ffffff40;
+  border: 1px solid var(--decoration-on-dark);
   margin-top: 24px;
   border-radius: 8px;
   overflow: hidden;
@@ -72,23 +72,23 @@ footer h3 {
 .map-mini small {
   padding: 8px 14px;
   text-transform: uppercase;
-  color: white;
+  color: var(--white);
   font-size: 12px;
   letter-spacing: .15em;
 }
 
 .bottom {
-  border-top: 1px solid #ffffff20;
+  border-top: 1px solid var(--divider-on-dark);
   padding: 32px 0;
   font-size: 13px;
-  color: #c9c9c9;
+  color: var(--footer-muted);
 }
 
 .bottom span {
   float: right;
 }
 
-@media (max-width: tokens.$tablet) {
+@media (max-width: breakpoints.$tablet) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
     gap: 32px;

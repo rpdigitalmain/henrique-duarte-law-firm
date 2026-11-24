@@ -1,4 +1,4 @@
-@use "../base/tokens";
+@use "../base/breakpoints";
 
 .inner {
   .staff {
@@ -99,7 +99,7 @@
   }
   .principles span {
     flex: none;
-    background: white;
+    background: var(--white);
     border-radius: 12px;
     width: 48px;
     height: 48px;
@@ -133,7 +133,7 @@
       flex-direction: column;
     }
   }
-  @media (max-width: tokens.$tablet) {
+  @media (max-width: breakpoints.$tablet) {
     .staff {
       grid-template-columns: 1fr 1fr;
     }

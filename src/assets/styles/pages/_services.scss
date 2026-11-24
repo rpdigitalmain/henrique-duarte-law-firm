@@ -1,4 +1,4 @@
-@use "../base/tokens";
+@use "../base/breakpoints";
 
 .inner {
   .legal-grid {
@@ -36,7 +36,7 @@
     width: 20px;
     height: 20px;
     text-align: center;
-    background: #dedede;
+    background: var(--control-line);
     color: var(--accent);
     font-size: 12px;
     line-height: 20px;
@@ -53,7 +53,7 @@
     font-size: 14px;
     line-height: 1.65;
   }
-  @media (max-width: tokens.$tablet) {
+  @media (max-width: breakpoints.$tablet) {
     .legal-grid {
       grid-template-columns: 1fr 1fr;
     }

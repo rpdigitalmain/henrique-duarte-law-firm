@@ -6,7 +6,7 @@ export const header = {
 }
 
 export const footer = {
-  description: 'Family law and contracts. Fictional profile for demonstration purposes.',
+  description: 'A fictional lawyer for this demo. He handles family law and contract matters.',
   navigationLabel: 'Footer navigation',
   navigationTitle: 'Navigation',
   contactTitle: 'Contact',

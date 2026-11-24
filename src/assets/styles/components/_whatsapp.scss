@@ -8,20 +8,20 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #168044;
-  box-shadow: 0 4px 16px #0003;
+  background: var(--whatsapp);
+  box-shadow: 0 4px 16px var(--shadow-medium);
 }
 
 .whatsapp-float:hover {
-  background: #126d39;
+  background: var(--whatsapp-hover);
 }
 
 .whatsapp-float:focus-visible {
-  outline: 3px solid #111;
+  outline: 3px solid var(--boundary-focus);
   outline-offset: 3px;
 }
 
 .whatsapp-float svg {
   font-size: 28px;
-  color: white;
+  color: var(--white);
 }
