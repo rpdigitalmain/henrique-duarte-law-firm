@@ -1,15 +1,16 @@
 <script setup>
-import { images } from '../../data/site/images'
+import { useContent } from '../../content'
 import { computed, ref } from 'vue'
-import { carousel, slides } from '../../data/pages/home'
 import SiteImage from '../ui/SiteImage.vue'
 import ButtonLink from '../ui/ButtonLink.vue'
 import SectionLabel from '../ui/SectionLabel.vue'
 
+const { images, carousel, slides } = useContent()
+
 defineOptions({ name: 'HomeHero' })
 
-const active = ref(slides.length - 1)
-const slide = computed(() => slides[active.value])
+const active = ref(slides.value.length - 1)
+const slide = computed(() => slides.value[active.value])
 const count = (number) => String(number).padStart(2, '0')
 </script>
 

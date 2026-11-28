@@ -1,0 +1,13 @@
+services:
+  app:
+    environment:
+      CMS_UPSTREAM_URL: http://origin:3000/wp-json/wp/v2
+      CMS_CACHE_TTL: 1s
+      CMS_DNS_RESOLVER: 127.0.0.11
+  origin:
+    image: node:24-bookworm-slim
+    command: ["node", "/origin.mjs"]
+    volumes:
+      - ./test/infra/origin.js:/origin.mjs:ro
+    ports:
+      - "127.0.0.1:0:3000"

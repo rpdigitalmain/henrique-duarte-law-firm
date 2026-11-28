@@ -1,9 +1,9 @@
 <script setup>
+import { useContent } from '../content'
 import Icon from '../components/ui/Icon.vue'
 import PageHero from '../components/shared/PageHero.vue'
-import { servicesPage } from '../data/pages/services'
-import { consultationSteps } from '../data/shared/consultations'
-import { services } from '../data/shared/services'
+
+const { servicesPage, consultationSteps, services } = useContent()
 
 defineOptions({ name: 'ServicesPage' })
 </script>

@@ -24,5 +24,6 @@ export default defineConfig({
   webServer: {
     command: `npm run ${isCI ? 'preview' : 'dev'} -- --host ${host} --port ${port} --strictPort`,
     url: baseURL,
+    env: { VITE_CMS_API_URL: process.env.VITE_CMS_API_URL ?? '' },
   },
 })

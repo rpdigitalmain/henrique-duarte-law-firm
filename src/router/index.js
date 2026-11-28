@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { homeLink, links } from '../data/site/navigation'
-import { siteTitle } from '../data/site/site'
 import Home from '../views/Home.vue'
 import Services from '../views/Services.vue'
 import About from '../views/About.vue'
@@ -11,13 +10,14 @@ import Contact from '../views/Contact.vue'
 const routes = [
   { path: homeLink.to, alias: '/index.html', name: 'home', component: Home, meta: { title: homeLink.label } },
   ...[
-    [Services, '/servicos'],
-    [About, '/sobre'],
-    [Gallery, '/galeria'],
-    [Faq, '/perguntas-frequentes'],
-    [Contact, '/contato'],
-  ].map(([component, legacyPath], index) => ({
+    [Services, 'services', '/servicos'],
+    [About, 'about', '/sobre'],
+    [Gallery, 'gallery', '/galeria'],
+    [Faq, 'faq', '/perguntas-frequentes'],
+    [Contact, 'contact', '/contato'],
+  ].map(([component, name, legacyPath], index) => ({
     path: links[index].to,
+    name,
     alias: [legacyPath, legacyPath + '.html'],
     component,
     meta: { title: links[index].label },
@@ -47,10 +47,6 @@ const router = createRouter({
 
     return { top: 0, behavior: 'instant' }
   },
-})
-
-router.afterEach((to, from, failure) => {
-  if (!failure) document.title = `${to.meta.title} | ${siteTitle}`
 })
 
 export default router

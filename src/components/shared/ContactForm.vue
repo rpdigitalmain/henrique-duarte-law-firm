@@ -1,10 +1,12 @@
 <script setup>
+import { useContent } from '../../content'
 import { ref } from 'vue'
-import { contactForm } from '../../data/shared/contact'
 import Button from '../ui/Button.vue'
 import SelectInput from '../ui/SelectInput.vue'
 import TextArea from '../ui/TextArea.vue'
 import TextInput from '../ui/TextInput.vue'
+
+const { contactForm } = useContent()
 
 const topic = ref('')
 </script>

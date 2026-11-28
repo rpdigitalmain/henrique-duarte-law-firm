@@ -1,0 +1,12 @@
+services:
+  app:
+    environment:
+      CMS_UPSTREAM_URL: ${CMS_UPSTREAM_URL:-http://wordpress/wp-json/wp/v2}
+    networks:
+      - default
+      - cms
+
+networks:
+  cms:
+    external: true
+    name: ${CMS_DOCKER_NETWORK:-henrique-duarte-cms_default}

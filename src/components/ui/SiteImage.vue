@@ -1,19 +1,17 @@
 <script setup>
 import { computed, ref } from 'vue'
 import placeholder from '../../assets/images/placeholder.svg'
-import { imageBaseUrl, remoteImagesEnabled } from '../../data/site/images'
 
 const props = defineProps({
-  file: { type: String, default: '' },
+  file: { type: Object, default: null },
   alt: { type: String, default: '' },
 })
 
-const failedFile = ref('')
-const src = computed(() => remoteImagesEnabled && props.file && failedFile.value !== props.file
-  ? imageBaseUrl + '/' + props.file
-  : placeholder)
+const failedUrl = ref('')
+const url = computed(() => props.file?.url)
+const src = computed(() => url.value && failedUrl.value !== url.value ? url.value : placeholder)
 </script>
 
 <template>
-  <img :src="src" :alt="alt" @error="failedFile = file">
+  <img :src="src" :alt="alt || file?.alt || ''" @error="failedUrl = url">
 </template>

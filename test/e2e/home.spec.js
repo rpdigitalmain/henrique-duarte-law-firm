@@ -1,21 +1,13 @@
 import { expect, test } from '@playwright/test'
-import { imageBaseUrl } from '../../src/data/site/images.js'
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://fonts.googleapis.com/**', route => route.abort())
-  await page.route(imageBaseUrl + '/**', route => route.abort())
 })
 
 test('uses local placeholders in the default build', async ({ page }) => {
-  const remoteRequests = []
-  page.on('request', request => {
-    if (request.url().startsWith(imageBaseUrl + '/')) remoteRequests.push(request.url())
-  })
-
   await page.goto('/')
   await expect(page.locator('.hero-image')).toHaveJSProperty('naturalWidth', 320)
   await expect(page.locator('.map-image')).toHaveJSProperty('naturalWidth', 320)
-  expect(remoteRequests).toEqual([])
 })
 
 test('changes the home highlight and follows its link', async ({ page }) => {

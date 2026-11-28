@@ -106,6 +106,9 @@ jobs:
         if: ${{ !cancelled() && steps.container.outcome == 'success' }}
         run: npm run test:security
 
+      - name: Test shared CMS cache
+        run: npm run test:cms-cache
+
       - name: Stop production container
         if: always() && (steps.container.outcome == 'success' || steps.container.outcome == 'failure')
         run: docker compose down
