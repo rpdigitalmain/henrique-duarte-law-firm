@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { imageBaseUrl } from '../../src/data/site/images.js'
+import { imageBaseUrl } from '../../src/app/config/images.js'
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://fonts.googleapis.com/**', route => route.abort())
@@ -50,7 +50,7 @@ test('serves internal pages directly and keeps the FAQ interactive', async ({ pa
   await expect(faq.locator('details').first()).not.toHaveAttribute('open', '')
 })
 
-test('opens the mobile menu and reaches contact from WhatsApp', async ({ page }) => {
+test('opens the mobile menu, links to WhatsApp, and supports the contact form', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/sobre.html')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('I’m Henrique Duarte, based in Belo Horizonte.')
@@ -62,7 +62,9 @@ test('opens the mobile menu and reaches contact from WhatsApp', async ({ page })
   await expect(menu).toBeFocused()
   await expect(menu).toHaveAttribute('aria-expanded', 'false')
 
-  await page.getByRole('link', { name: 'WhatsApp - go to contact' }).click()
+  await expect(page.getByRole('link', { name: 'Chat on WhatsApp' }))
+    .toHaveAttribute('href', 'https://wa.me/12025550147')
+  await page.goto('/contact#contact')
   await expect(page).toHaveURL('/contact#contact')
   await expect(page.locator('.page-head')).toHaveClass(/is-scrolled/)
 

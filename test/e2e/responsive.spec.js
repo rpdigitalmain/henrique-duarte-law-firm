@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
-import { imageBaseUrl } from '../../src/data/site/images.js'
-import { homeLink, links } from '../../src/data/site/navigation.js'
+import { imageBaseUrl } from '../../src/app/config/images.js'
+import { homeLink, links } from '../../src/app/config/navigation.js'
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://fonts.googleapis.com/**', route => route.abort())

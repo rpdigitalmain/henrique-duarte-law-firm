@@ -1,7 +1,7 @@
 import { createApp } from 'vue'
-import App from './App.vue'
-import router from './router'
-import reveal from './directives/reveal'
-import './assets/styles/main.scss'
+import App from './app/App.vue'
+import router from './app/router/index'
+import reveal from './shared/directives/reveal'
+import './shared/styles/main.scss'
 
 createApp(App).use(router).directive('reveal', reveal).mount('#app')

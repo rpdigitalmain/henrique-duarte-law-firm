@@ -24,8 +24,19 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173). Source files are in `src/`. Vite copies static files from `public/` into the build as-is.
 
+## Source layout
+
+- `src/app/` contains the router, site configuration, and global layout.
+- `src/domains/` groups page components, content, and styles by area. Shared
+  practice and consultation content belongs to `services`, and the reusable
+  FAQ and contact components belong to their respective domains.
+- `src/shared/` contains reusable UI, directives, images, and base styles.
+  `src/shared/styles/main.scss` assembles the stylesheets in cascade order.
+
+## Images
+
 The site uses bundled placeholders by default. To use images from the public
-bucket, upload the assets using the object names in `src/data/site/images.js`
+bucket, upload the assets using the object names in `src/app/config/images.js`
 and enable `remoteImagesEnabled` in that file. Missing images use the bundled
 placeholder.
 

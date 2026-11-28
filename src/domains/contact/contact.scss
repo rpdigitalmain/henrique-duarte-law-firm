@@ -1,0 +1,211 @@
+@use "../../shared/styles/base/breakpoints";
+
+.contact {
+  padding-block: 128px;
+}
+
+.contact h2 {
+  max-width: 700px;
+  margin-bottom: 48px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.map {
+  height: 560px;
+  border-radius: 10px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  padding: 32px;
+  overflow: hidden;
+}
+
+.map-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  opacity: .7;
+  z-index: -1;
+}
+
+.map-open {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  background: var(--white);
+  padding: 8px 15px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.address {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--white);
+  box-shadow: 0 10px 30px var(--shadow-light);
+  border-radius: 8px;
+  padding: 28px;
+  gap: 22px;
+  width: 100%;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.address b {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 7px;
+}
+
+.address a {
+  color: var(--accent);
+}
+
+form h3 {
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+form p {
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+input,select,textarea {
+  font: inherit;
+  font-size: 15px;
+  width: 100%;
+  border: 1px solid var(--control-line);
+  border-radius: 9px;
+  background: var(--control-surface);
+  padding: 16px;
+  color: var(--ink);
+}
+
+select,textarea {
+  grid-column: 1 / -1;
+}
+
+textarea {
+  height: 140px;
+  resize: vertical;
+}
+
+form button {
+  margin: 26px 0 12px;
+  width: 100%;
+  background: var(--accent);
+  color: var(--white);
+  border: 0;
+  border-radius: 10px;
+  padding: 19px 10px;
+  font: 700 12px var(--font-body);
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (max-width: breakpoints.$tablet) {
+  .contact {
+    padding-block: 64px;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .map {
+    height: 380px;
+  }
+  input,select,textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .address {
+    grid-template-columns: 1fr;
+  }
+  .map {
+    padding: 16px;
+  }
+}
+
+.inner {
+  .actions,.actions a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .actions small {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .17em;
+  }
+  .callout {
+    background: var(--accent);
+    color: var(--white);
+  }
+  .callout {
+    padding: 80px 0;
+  }
+  .callout>.wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .callout h2 {
+    font-size: clamp(28px,3vw,38px);
+    margin: 0;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .actions a {
+    padding: 16px 20px;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  .actions a:last-child {
+    border: 1px solid var(--callout-border);
+    border-radius: 10px;
+    background: var(--surface-on-dark);
+  }
+  .actions small {
+    color: var(--white);
+    font-size: 10px;
+  }
+  @media (max-width: breakpoints.$tablet) {
+    .callout>.wrap {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+  @media (max-width:560px) {
+    .actions {
+      flex-wrap: wrap;
+    }
+    .actions a {
+      padding: 12px;
+    }
+  }
+}

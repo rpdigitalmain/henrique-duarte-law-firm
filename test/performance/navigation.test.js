@@ -6,7 +6,7 @@ import { URL } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { chromium } from '@playwright/test'
 import { preview } from 'vite'
-import { imageBaseUrl } from '../../src/data/site/images.js'
+import { imageBaseUrl } from '../../src/app/config/images.js'
 
 const budgets = { script: 85_000, style: 8_000, headingMs: 2_000 }
 const routes = ['/', '/services', '/about', '/gallery', '/faq', '/contact']
