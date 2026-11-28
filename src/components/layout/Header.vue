@@ -1,13 +1,14 @@
 <script setup>
-import { useContent } from '../../content'
+import { images } from '../../data/site/images'
 import Icon from '../ui/Icon.vue'
 import { onMounted, onUnmounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import { header as headerCopy } from '../../data/site/layout'
+import { homeLink, links } from '../../data/site/navigation'
+import { site } from '../../data/site/site'
 import Button from '../ui/Button.vue'
 import ButtonLink from '../ui/ButtonLink.vue'
 import SiteImage from '../ui/SiteImage.vue'
-
-const { images, headerCopy, homeLink, links, site } = useContent()
 
 defineOptions({ name: 'SiteHeader' })
 
@@ -68,7 +69,7 @@ onUnmounted(() => {
           {{ label }}
         </RouterLink>
       </nav>
-      <ButtonLink class="phone" :to="headerCopy.to" @click="open = false">
+      <ButtonLink class="phone" to="/contact" @click="open = false">
         <span aria-hidden="true"><Icon name="phone" /></span>
         <div><small>{{ headerCopy.contactLabel }}</small>{{ headerCopy.contactAction }}</div>
       </ButtonLink>

@@ -1,8 +1,6 @@
 <script setup>
-import { useContent } from '../../content'
+import { scenarios } from '../../data/pages/home'
 import SectionLabel from '../ui/SectionLabel.vue'
-
-const { scenarios } = useContent()
 
 defineOptions({ name: 'HomeScenarios' })
 </script>

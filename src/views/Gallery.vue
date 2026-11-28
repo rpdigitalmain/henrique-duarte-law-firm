@@ -1,10 +1,9 @@
 <script setup>
-import { useContent } from '../content'
+import { images } from '../data/site/images'
 import PageHero from '../components/shared/PageHero.vue'
+import { gallery } from '../data/pages/gallery'
 import SiteImage from '../components/ui/SiteImage.vue'
 import SectionLabel from '../components/ui/SectionLabel.vue'
-
-const { images, gallery } = useContent()
 
 defineOptions({ name: 'GalleryPage' })
 </script>

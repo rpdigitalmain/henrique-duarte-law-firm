@@ -1,10 +1,10 @@
 <script setup>
-import { useContent } from '../../content'
+import { images } from '../../data/site/images'
 import SiteImage from '../ui/SiteImage.vue'
 import ContactForm from './ContactForm.vue'
 import SectionLabel from '../ui/SectionLabel.vue'
-
-const { images, contact, site } = useContent()
+import { contact } from '../../data/shared/contact'
+import { site } from '../../data/site/site'
 </script>
 
 <template>

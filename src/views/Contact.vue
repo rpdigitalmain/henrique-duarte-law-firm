@@ -1,10 +1,9 @@
 <script setup>
-import { useContent } from '../content'
 import PageHero from '../components/shared/PageHero.vue'
 import FaqList from '../components/shared/FaqList.vue'
+import { contactPage } from '../data/pages/contact'
+import { faq, faqLabel } from '../data/shared/faq'
 import ContactSection from '../components/shared/ContactSection.vue'
-
-const { contactPage, faq, faqLabel } = useContent()
 
 defineOptions({ name: 'ContactPage' })
 </script>

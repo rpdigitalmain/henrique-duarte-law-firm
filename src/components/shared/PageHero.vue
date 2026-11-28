@@ -1,9 +1,7 @@
 <script setup>
-import { computed } from 'vue'
-import { useContent } from '../../content'
 import { RouterLink, useRoute } from 'vue-router'
-
-const { breadcrumbLabel, homeLink, links } = useContent()
+import { breadcrumbLabel } from '../../data/site/layout'
+import { homeLink } from '../../data/site/navigation'
 
 defineProps({
   label: { type: String, required: true },
@@ -12,17 +10,13 @@ defineProps({
 })
 
 const route = useRoute()
-const pageLabel = computed(() => {
-  const path = route.matched.at(-1)?.aliasOf?.path ?? route.path
-  return links.value.find(({ to }) => to === path)?.label ?? route.meta.title
-})
 </script>
 
 <template>
   <section class="page-hero">
     <div v-reveal class="wrap">
       <nav :aria-label="breadcrumbLabel">
-        <RouterLink :to="homeLink.to">{{ homeLink.label }}</RouterLink> &gt; {{ pageLabel }}
+        <RouterLink :to="homeLink.to">{{ homeLink.label }}</RouterLink> &gt; {{ route.meta.title }}
       </nav>
       <b>{{ label }}</b>
       <h1>{{ title }}</h1>

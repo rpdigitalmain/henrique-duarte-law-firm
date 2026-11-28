@@ -1,11 +1,12 @@
 <script setup>
-import { useContent } from '../content'
+import { images } from '../data/site/images'
 import Icon from '../components/ui/Icon.vue'
 import PageHero from '../components/shared/PageHero.vue'
+import { about } from '../data/pages/about'
+import { consultationTools } from '../data/shared/consultations'
+import { site } from '../data/site/site'
 import SiteImage from '../components/ui/SiteImage.vue'
 import SectionLabel from '../components/ui/SectionLabel.vue'
-
-const { images, about, consultationTools, site } = useContent()
 
 defineOptions({ name: 'AboutPage' })
 </script>

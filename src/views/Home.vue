@@ -1,14 +1,16 @@
 <script setup>
-import { useContent } from '../content'
+import { images } from '../data/site/images'
 import Icon from '../components/ui/Icon.vue'
 import { RouterLink } from 'vue-router'
 import Hero from '../components/home/Hero.vue'
 import Scenarios from '../components/home/Scenarios.vue'
 import ContactSection from '../components/shared/ContactSection.vue'
+import { home } from '../data/pages/home'
+import { consultationSteps, consultationTools } from '../data/shared/consultations'
+import { services } from '../data/shared/services'
+import { site } from '../data/site/site'
 import SiteImage from '../components/ui/SiteImage.vue'
 import SectionLabel from '../components/ui/SectionLabel.vue'
-
-const { images, home, consultationSteps, consultationTools, services, site } = useContent()
 
 defineOptions({ name: 'HomePage' })
 </script>
@@ -69,7 +71,7 @@ defineOptions({ name: 'HomePage' })
               <small>{{ category }}</small>
               <h3>{{ title }}</h3>
               <p>{{ description }}</p>
-              <RouterLink :to="home.services.to">{{ home.services.action }}</RouterLink>
+              <RouterLink to="/#contact">{{ home.services.action }}</RouterLink>
             </div>
           </article>
         </template>

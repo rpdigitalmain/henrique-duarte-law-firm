@@ -1,8 +1,10 @@
 import { expect, test } from '@playwright/test'
+import { imageBaseUrl } from '../../src/data/site/images.js'
 import { homeLink, links } from '../../src/data/site/navigation.js'
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://fonts.googleapis.com/**', route => route.abort())
+  await page.route(imageBaseUrl + '/**', route => route.abort())
 })
 
 const viewports = [

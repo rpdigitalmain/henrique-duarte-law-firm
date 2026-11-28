@@ -24,90 +24,10 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173). Source files are in `src/`. Vite copies static files from `public/` into the build as-is.
 
-Upload and select site images through the WordPress Media Library. Empty
-fields and unavailable images use the bundled placeholder.
-
-## Headless WordPress
-
-The browser reads the four published WordPress collections under `/cms-api/` on
-the site's own origin. Nginx forwards those reads to WordPress and shares cached
-responses across visitors. Vite dev and preview forward the same path to Nginx.
-The WordPress admin and media URLs continue to use the CMS host. Media returned
-by WordPress needs a URL reachable from the browser.
-
-### Local setup
-
-1. Start WordPress from `henrique-duarte-cms` using its README.
-2. Copy `.env.example` to `.env` if needed. Set `VITE_CMS_API_URL=/cms-api`
-   if migrating from a direct WordPress URL.
-3. Start the frontend container from this repository:
-
-   ```sh
-   docker compose -f docker-compose.yml -f compose.cms-local.yml up --build -d
-   ```
-
-   The override joins the existing CMS Docker network and contacts the
-   `wordpress` service by name. Set `CMS_DOCKER_NETWORK` if the CMS Compose
-   project uses a different network name. The two projects retain separate
-   deployments. Stop the local gateway with the same Compose files and `down`.
-4. Browse to `http://127.0.0.1:8080`, or run `npm run dev` in another terminal
-   and browse to `http://localhost:5173` for live frontend edits. The WordPress
-   panel is at `http://localhost:8081/wp-admin/` with the default CMS settings.
-
-| Variable | Purpose | Default |
-| --- | --- | --- |
-| `VITE_CMS_API_URL` | Browser-facing base, embedded at build time. Restart Vite or rebuild the image after changing it. An empty value enables bundled content only. | `/cms-api` in Compose and `.env.example` |
-| `CMS_PROXY_URL` | Nginx address for Vite dev and preview. Adjust it if `HOST_PORT` changes. | `http://127.0.0.1:8080` |
-| `CMS_UPSTREAM_URL` | WordPress REST base reachable from Nginx, without a trailing slash. Changes take effect when the gateway container is recreated. | `http://host.docker.internal:8081/wp-json/wp/v2`, or `http://wordpress/wp-json/wp/v2` with the local override |
-| `CMS_CACHE_TTL` | Nginx cache lifetime in duration syntax, such as `60s` or `2m`. Recreate the container to apply a change. | `60s` |
-| `CMS_DNS_RESOLVER` | Resolver visible to the Nginx runtime. Set this to the appropriate resolver for a native installation. | `127.0.0.11` for Docker |
-
-### Cache behavior and production
-
-- Each complete public collection query has its own cache entry, including
-  pagination. The gateway accepts the frontend's `GET` and `HEAD` queries for
-  `pages`, `institutional-content`, `practice-areas`, and `questions` in the
-  `view` context with `publish` status. It rejects credentials, other query
-  shapes, writes, and other REST routes. WordPress continues to enforce public
-  visibility and exclude password-protected records.
-- Nginx caches successful JSON responses unless the upstream prohibits caching or
-  sends `Set-Cookie`. A cache lock coordinates concurrent misses. After expiry,
-  one background request refreshes the entry while readers receive the last
-  response. Nginx can also use that response on connection failures, timeouts,
-  and selected upstream 5xx errors. Entries may be evicted after an hour of
-  inactivity or when the 64 MiB limit is reached. `X-CMS-Cache` shows the result
-  for proxied requests.
-- The Vue app renders bundled content immediately. Successful refreshes on
-  navigation update the reactive state consumed by the views and SEO. A failed
-  refresh preserves the currently rendered content. If Nginx has no response to
-  serve on the first load, the bundled defaults remain visible.
-- On self-hosted deployments, set `CMS_UPSTREAM_URL` to the production REST
-  base, typically on a separate HTTPS CMS host. Keep it reachable from Nginx.
-  With native Nginx, render `nginx.conf` by substituting only the three `CMS_*`
-  variables shown in the template, preserve Nginx's own variables, and adjust
-  the certificate bundle path if necessary. Run `nginx -t` before reloading.
-- With Cloudflare in front of the site, keep `/cms-api/*` on **Bypass cache**
-  if broader Cache Rules are present. Nginx is the shared API cache and sends
-  `Cache-Control: no-store` downstream so the TTL is applied once. Cloudflare
-  can cache versioned `/assets/*` using the origin headers. Keep WordPress
-  admin, login and REST routes outside any broad cache rules on the CMS host.
-  See [Cloudflare Origin Cache Control](https://developers.cloudflare.com/cache/concepts/cache-control/).
-
-SEO title and description are updated on client-side navigation and when CMS
-content arrives. Crawlers need to execute JavaScript to see those values.
-
-Run `npm run test:unit` for the REST adapter and `npm run test:cms-cache` with
-Docker running to exercise Nginx against an isolated origin. The latter covers
-concurrent reads, rejected requests, an outage with and without a cached entry,
-and recovery. To exercise the browser against the running gateway and seeded
-WordPress, set `VITE_CMS_API_URL=/cms-api` in the shell and run
-`npm run test:e2e -- test/e2e/cms.spec.js`. The rest of the browser suite targets
-the bundled demo or an unchanged seed. To export the schema and seed as UTF-8 on
-any platform, use Node directly:
-
-```sh
-node --input-type=module -e "import fs from 'node:fs'; import {execFileSync} from 'node:child_process'; fs.writeFileSync('../henrique-duarte-cms/content.json', execFileSync(process.execPath, ['scripts/export-cms-content.js']))"
-```
+The site uses bundled placeholders by default. To use images from the public
+bucket, upload the assets using the object names in `src/data/site/images.js`
+and enable `remoteImagesEnabled` in that file. Missing images use the bundled
+placeholder.
 
 ## Build and preview
 

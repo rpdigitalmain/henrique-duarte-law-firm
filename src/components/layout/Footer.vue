@@ -1,9 +1,10 @@
 <script setup>
-import { useContent } from '../../content'
+import { images } from '../../data/site/images'
 import { RouterLink } from 'vue-router'
+import { links } from '../../data/site/navigation'
+import { site, siteTitle } from '../../data/site/site'
+import { footer } from '../../data/site/layout'
 import SiteImage from '../ui/SiteImage.vue'
-
-const { images, links, site, siteTitle, footer } = useContent()
 
 defineOptions({ name: 'SiteFooter' })
 </script>
@@ -23,9 +24,6 @@ defineOptions({ name: 'SiteFooter' })
         <h3>{{ footer.contactTitle }}</h3>
         <p>{{ site.location }}</p>
         <p>{{ footer.appointment }}</p>
-        <a v-if="site.email" :href="'mailto:' + site.email">{{ site.email }}</a>
-        <a v-if="site.instagram" :href="site.instagram">Instagram</a>
-        <a v-if="site.linkedin" :href="site.linkedin">LinkedIn</a>
         <div class="map-mini">
           <SiteImage :file="images.contact" />
           <small>{{ footer.locationLabel }}</small>
