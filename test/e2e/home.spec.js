@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { URL } from 'node:url'
 import { imageBaseUrl } from '../../src/app/config/images.js'
 
 test.beforeEach(async ({ page }) => {
@@ -6,7 +7,7 @@ test.beforeEach(async ({ page }) => {
   await page.route(imageBaseUrl + '/**', route => route.abort())
 })
 
-test('uses local placeholders in the default build', async ({ page }) => {
+test('loads from the R2 image prefix and falls back when unavailable', async ({ page }) => {
   const remoteRequests = []
   page.on('request', request => {
     if (request.url().startsWith(imageBaseUrl + '/')) remoteRequests.push(request.url())
@@ -15,7 +16,9 @@ test('uses local placeholders in the default build', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.hero-image')).toHaveJSProperty('naturalWidth', 320)
   await expect(page.locator('.map-image')).toHaveJSProperty('naturalWidth', 320)
-  expect(remoteRequests).toEqual([])
+  const requestedPaths = remoteRequests.map((url) => new URL(url).pathname)
+  expect(requestedPaths).toContain('/images/image-hero.webp')
+  expect(requestedPaths).toContain('/images/image-contact.webp')
 })
 
 test('changes the home highlight and follows its link', async ({ page }) => {

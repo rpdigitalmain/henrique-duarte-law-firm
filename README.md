@@ -35,10 +35,9 @@ Open [http://localhost:5173](http://localhost:5173). Source files are in `src/`.
 
 ## Images
 
-The site uses bundled placeholders by default. To use images from the public
-bucket, upload the assets using the object names in `src/app/config/images.js`
-and enable `remoteImagesEnabled` in that file. Missing images use the bundled
-placeholder.
+The site loads images from the public R2 bucket under `images/`. Use the object
+names in `src/app/config/images.js`. Missing images use the bundled placeholder.
+Set `remoteImagesEnabled` to `false` in that file to use placeholders for all images.
 
 ## Build and preview
 
