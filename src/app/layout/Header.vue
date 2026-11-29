@@ -5,7 +5,6 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { header as headerCopy } from '../config/layout'
 import { homeLink, links } from '../config/navigation'
-import { site } from '../config/site'
 import Button from '../../shared/ui/Button.vue'
 import ButtonLink from '../../shared/ui/ButtonLink.vue'
 import SiteImage from '../../shared/ui/SiteImage.vue'
@@ -54,9 +53,6 @@ onUnmounted(() => {
 
 <template>
   <header ref="header" class="page-head" :class="{ 'is-scrolled': scrolled }">
-    <div class="topline">
-      <div class="wrap">{{ headerCopy.demoLabel }} · {{ site.city }} · {{ site.attendance }}</div>
-    </div>
     <div class="wrap navline">
       <RouterLink :to="homeLink.to" :aria-label="homeLink.label" @click="open = false">
         <SiteImage :file="images.logoLight" />

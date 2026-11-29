@@ -1,5 +1,4 @@
 export const header = {
-  demoLabel: 'Fictional practice demo',
   menu: 'Menu',
   navigationLabel: 'Main navigation',
   contactLabel: 'Contact',

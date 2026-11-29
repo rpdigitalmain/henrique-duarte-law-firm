@@ -1,12 +1,5 @@
 @use "../../shared/styles/base/breakpoints";
 
-.topline {
-  background: var(--header-overlay);
-  border-bottom: 1px solid var(--border-on-dark);
-  padding: 9px 0;
-  font-size: 12px;
-}
-
 .navline,.navline nav {
   display: flex;
   justify-content: space-between;
@@ -84,9 +77,6 @@
 }
 
 @media (max-width: 540px) {
-  .topline {
-    font-size: 10px;
-  }
   .navline {
     height: 72px;
   }
@@ -117,13 +107,6 @@
 
 html {
   scroll-padding-top: var(--header-height,0px);
-}
-
-.page-head .topline {
-  background: var(--color-white);
-  color: var(--color-text-secondary);
-  border-color: var(--color-border);
-  padding: 11px 0;
 }
 
 .page-head nav [aria-current] {
@@ -173,11 +156,5 @@ html {
 @media(max-width:560px) {
   .phone {
     display: none;
-  }
-}
-
-@media(max-width:560px) {
-  .topline .wrap {
-    font-size: 10px;
   }
 }
