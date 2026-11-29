@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/image-logo-dark.webp" alt="A modern meeting room with a large table and dark chairs" width="100%" />
+  <img src="docs/images/image-logo-dark.webp" alt="Henrique Duarte logo with interlocking H and D initial" width="100%" />
 </p>
 
 <h1 align="center">Henrique Duarte Law Firm</h1>
