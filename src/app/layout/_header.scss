@@ -21,7 +21,7 @@
 .navline img {
   height: 56px;
   width: 96px;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .navline nav {
@@ -36,10 +36,10 @@
   .menu-toggle {
     display: block;
     min-height: 44px;
-    background: var(--transparent);
+    background: var(--color-transparent);
     border: 1px solid var(--border-on-dark-strong);
     border-radius: 5px;
-    color: var(--white);
+    color: var(--color-white);
     padding: 8px 16px;
   }
   .navline nav {
@@ -57,12 +57,29 @@
     overscroll-behavior-y: contain;
     gap: 8px;
     padding: 12px 24px;
-    background: var(--accent);
+    background: var(--color-primary);
   }
   .navline nav.open a {
     display: flex;
     align-items: center;
     min-height: 44px;
+  }
+}
+
+@media (max-width: breakpoints.$tablet) and (prefers-reduced-motion: no-preference) {
+  .navline nav.open {
+    animation: navigation-open 150ms ease-out;
+  }
+
+  @keyframes navigation-open {
+    from {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
   }
 }
 
@@ -91,7 +108,7 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--white);
+  background: var(--color-white);
 }
 
 .page-head.is-scrolled {
@@ -103,16 +120,15 @@ html {
 }
 
 .page-head .topline {
-  background: var(--white);
-  color: var(--muted);
-  border-color: var(--line);
+  background: var(--color-white);
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
   padding: 11px 0;
 }
 
 .page-head nav [aria-current] {
-  text-decoration: underline;
-  text-underline-offset: 6px;
-  text-decoration-color: var(--accent);
+  color: var(--color-primary);
+  font-weight: 700;
 }
 
 .phone {
@@ -124,8 +140,8 @@ html {
   place-items: center;
   width: 44px;
   height: 44px;
-  background: var(--accent);
-  color: var(--white);
+  background: var(--color-primary);
+  color: var(--color-white);
 }
 
 @media (max-width: 1000px) {
@@ -142,12 +158,15 @@ html {
 
 @media (max-width: breakpoints.$tablet) {
   .page-head .menu-toggle {
-    color: var(--accent);
-    border-color: var(--line);
+    color: var(--color-primary);
+    border-color: var(--color-border);
     margin-left: auto;
   }
   .page-head .navline nav.open {
-    color: var(--white);
+    color: var(--color-white);
+  }
+  .page-head .navline nav.open [aria-current] {
+    color: inherit;
   }
 }
 

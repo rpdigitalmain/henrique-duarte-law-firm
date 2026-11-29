@@ -2,7 +2,8 @@ export const imageBaseUrl = 'https://pub-a7f602143c7d4144b5b73a8f3a64febf.r2.dev
 export const remoteImagesEnabled = true
 
 export const images = {
-  logo: 'image-logo.webp',
+  logoLight: 'image-logo-light.webp',
+  logoDark: 'image-logo-dark.webp',
   hero: 'image-hero.webp',
   office: 'image-office.webp',
   contact: 'image-contact.webp',

@@ -39,6 +39,10 @@ The site loads images from the public R2 bucket under `images/`. Use the object
 names in `src/app/config/images.js`. Missing images use the bundled placeholder.
 Set `remoteImagesEnabled` to `false` in that file to use placeholders for all images.
 
+Upload `images/image-logo-light.webp` for the header and
+`images/image-logo-dark.webp` for the footer. Verify both objects and the hero
+image on the public endpoint before deploying.
+
 ## Build and preview
 
 ```sh

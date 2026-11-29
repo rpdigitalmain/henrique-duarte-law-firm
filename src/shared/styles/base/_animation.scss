@@ -6,6 +6,20 @@ html {
   transition: box-shadow .2s ease;
 }
 
+:is(.hero-link, .phone, .whatsapp-float, .area-grid a, .navline nav a, footer nav a):hover {
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  :where(button:enabled, .hero-link, .phone, .whatsapp-float, .area-grid a, .navline nav a, footer nav a):hover {
+    filter: brightness(.94);
+  }
+}
+
+:where(button:enabled, .hero-link, .phone, .whatsapp-float, .area-grid a, .navline nav a, footer nav a):active {
+  filter: brightness(.86);
+}
+
 .track {
   animation: scroll 50s linear infinite;
 }
@@ -21,6 +35,20 @@ html {
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
+  :where(button:enabled, .hero-link, .phone, .whatsapp-float, .area-grid a, .navline nav a, footer nav a) {
+    transition: scale 120ms ease-out, filter 120ms ease-out;
+  }
+
+  @media (hover: hover) {
+    :where(button:enabled, .hero-link, .phone, .whatsapp-float, .area-grid a, .navline nav a, footer nav a):hover {
+      scale: 1.03;
+    }
+  }
+
+  :where(button:enabled, .hero-link, .phone, .whatsapp-float, .area-grid a, .navline nav a, footer nav a):active {
+    scale: .97;
+  }
+
   .reveal-in:not(:focus-within) {
     animation: reveal-in 480ms cubic-bezier(.2,.65,.3,1);
   }

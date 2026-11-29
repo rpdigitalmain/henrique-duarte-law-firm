@@ -13,7 +13,7 @@ defineOptions({ name: 'SiteFooter' })
   <footer>
     <div class="wrap footer-grid">
       <div v-reveal>
-        <SiteImage :file="images.logo" class="logo" />
+        <SiteImage :file="images.logoDark" class="logo" />
         <p>{{ site.name }} | {{ footer.description }}</p>
       </div>
       <nav v-reveal :aria-label="footer.navigationLabel">

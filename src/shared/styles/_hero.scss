@@ -2,8 +2,8 @@
 
 .hero-link {
   display: inline-block;
-  background: var(--accent);
-  color: var(--white);
+  background: var(--color-primary);
+  color: var(--color-white);
   padding: 12px 18px;
   border-radius: 5px;
   font-size: 12px;
@@ -16,7 +16,7 @@
   display: flex;
   align-items: center;
   min-height: max(680px,100svh);
-  color: var(--white);
+  color: var(--color-white);
   background: var(--hero-background);
 }
 
@@ -71,8 +71,8 @@
 }
 
 .hero-link {
-  background: var(--white);
-  color: var(--accent);
+  background: var(--color-white);
+  color: var(--color-primary);
   margin-top: 34px;
   padding: 15px 24px;
   letter-spacing: .11em;
@@ -96,7 +96,7 @@
 .slider button {
   width: 30px;
   height: 40px;
-  background: var(--transparent);
+  background: var(--color-transparent);
   border: 0;
   cursor: pointer;
   position: relative;
@@ -111,7 +111,7 @@
 }
 
 .slider button[aria-pressed=true]:after {
-  background: var(--white);
+  background: var(--color-white);
 }
 
 @media (max-width: breakpoints.$tablet) {
@@ -139,8 +139,8 @@
     letter-spacing: .17em;
   }
   .page-hero {
-    background: var(--accent);
-    color: var(--white);
+    background: var(--color-primary);
+    color: var(--color-white);
   }
   .page-hero {
     padding: 24px 0 64px;
@@ -154,7 +154,7 @@
   }
   .page-hero p {
     max-width: 640px;
-    color: var(--white);
+    color: var(--color-white);
     font-size: 17px;
     line-height: 1.8;
   }

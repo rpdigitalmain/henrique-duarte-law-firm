@@ -59,7 +59,7 @@ onUnmounted(() => {
     </div>
     <div class="wrap navline">
       <RouterLink :to="homeLink.to" :aria-label="homeLink.label" @click="open = false">
-        <SiteImage :file="images.logo" />
+        <SiteImage :file="images.logoLight" />
       </RouterLink>
       <Button ref="toggle" class="menu-toggle" :aria-expanded="open" aria-controls="main-navigation" @click="open = !open">
         {{ headerCopy.menu }}

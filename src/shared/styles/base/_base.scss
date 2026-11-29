@@ -1,7 +1,7 @@
 body {
   margin: 0;
   font: 16px/1.7 var(--font-body);
-  color: var(--ink);
+  color: var(--color-text);
 }
 
 .wrap {
@@ -23,13 +23,13 @@ h1,h2 {
 
 p {
   margin: 0;
-  color: var(--muted);
+  color: var(--color-text-secondary);
 }
 
 small {
   display: block;
   font-size: 13px;
-  color: var(--muted);
+  color: var(--color-text-secondary);
 }
 
 a {
@@ -43,11 +43,7 @@ a:hover {
 
 h2 em {
   font-style: normal;
-  color: var(--accent);
-}
-
-img,.hero {
-  filter: grayscale(1);
+  color: var(--color-primary);
 }
 
 :focus-visible {
