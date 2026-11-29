@@ -1,13 +1,6 @@
 services:
   app:
-    build:
-      context: .
-      args:
-        VITE_CMS_API_URL: ${VITE_CMS_API_URL-/cms-api}
-    environment:
-      CMS_UPSTREAM_URL: ${CMS_UPSTREAM_URL:-http://host.docker.internal:8081/wp-json/wp/v2}
-      CMS_CACHE_TTL: ${CMS_CACHE_TTL:-60s}
-      CMS_DNS_RESOLVER: ${CMS_DNS_RESOLVER:-127.0.0.11}
+    build: .
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
       interval: 5s

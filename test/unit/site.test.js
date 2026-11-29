@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { links, homeLink } from '../../src/data/site/navigation.js'
-import { site, siteTitle } from '../../src/data/site/site.js'
+import { links, homeLink } from '../../src/app/config/navigation.js'
+import { site, siteTitle } from '../../src/app/config/site.js'
 
 test('navigation entries have distinct absolute paths and accessible labels', () => {
   const entries = [homeLink, ...links]

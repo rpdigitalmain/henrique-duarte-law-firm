@@ -21,7 +21,7 @@ test('reveals only visible elements and releases observed elements', async (t) =
     }
   }
 
-  const { default: reveal } = await import('../../src/directives/reveal.js?observer')
+  const { default: reveal } = await import('../../src/shared/directives/reveal.js?observer')
   const visible = { classList: new Set() }
   const hidden = { classList: new Set() }
   reveal.mounted(visible)

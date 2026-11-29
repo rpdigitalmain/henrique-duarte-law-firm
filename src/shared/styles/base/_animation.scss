@@ -1,0 +1,83 @@
+html {
+  scroll-behavior: smooth;
+}
+
+.page-head {
+  transition: box-shadow .2s ease;
+}
+
+:is(.hero-link, .phone, .whatsapp-float, .area-grid a, .navline nav a, footer nav a):hover {
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  :where(button:enabled, .hero-link, .phone, .whatsapp-float, .area-grid a, .navline nav a, footer nav a):hover {
+    filter: brightness(.94);
+  }
+}
+
+:where(button:enabled, .hero-link, .phone, .whatsapp-float, .area-grid a, .navline nav a, footer nav a):active {
+  filter: brightness(.86);
+}
+
+.track {
+  animation: scroll 50s linear infinite;
+}
+
+.belt:hover .track {
+  animation-play-state: paused;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :where(button:enabled, .hero-link, .phone, .whatsapp-float, .area-grid a, .navline nav a, footer nav a) {
+    transition: scale 120ms ease-out, filter 120ms ease-out;
+  }
+
+  @media (hover: hover) {
+    :where(button:enabled, .hero-link, .phone, .whatsapp-float, .area-grid a, .navline nav a, footer nav a):hover {
+      scale: 1.03;
+    }
+  }
+
+  :where(button:enabled, .hero-link, .phone, .whatsapp-float, .area-grid a, .navline nav a, footer nav a):active {
+    scale: .97;
+  }
+
+  .reveal-in:not(:focus-within) {
+    animation: reveal-in 480ms cubic-bezier(.2,.65,.3,1);
+  }
+  @keyframes reveal-in {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .page-head {
+    transition: none;
+  }
+
+  .track {
+    animation: none;
+  }
+
+  .belt {
+    overflow-x: auto;
+  }
+}

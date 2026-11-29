@@ -1,13 +1,24 @@
 import { expect, test } from '@playwright/test'
+import { URL } from 'node:url'
+import { imageBaseUrl } from '../../src/app/config/images.js'
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://fonts.googleapis.com/**', route => route.abort())
+  await page.route(imageBaseUrl + '/**', route => route.abort())
 })
 
-test('uses local placeholders in the default build', async ({ page }) => {
+test('loads from the R2 image prefix and falls back when unavailable', async ({ page }) => {
+  const remoteRequests = []
+  page.on('request', request => {
+    if (request.url().startsWith(imageBaseUrl + '/')) remoteRequests.push(request.url())
+  })
+
   await page.goto('/')
   await expect(page.locator('.hero-image')).toHaveJSProperty('naturalWidth', 320)
   await expect(page.locator('.map-image')).toHaveJSProperty('naturalWidth', 320)
+  const requestedPaths = remoteRequests.map((url) => new URL(url).pathname)
+  expect(requestedPaths).toContain('/images/image-hero.webp')
+  expect(requestedPaths).toContain('/images/image-contact.webp')
 })
 
 test('changes the home highlight and follows its link', async ({ page }) => {
@@ -42,7 +53,7 @@ test('serves internal pages directly and keeps the FAQ interactive', async ({ pa
   await expect(faq.locator('details').first()).not.toHaveAttribute('open', '')
 })
 
-test('opens the mobile menu and reaches contact from WhatsApp', async ({ page }) => {
+test('opens the mobile menu, links to WhatsApp, and supports the contact form', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/sobre.html')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('I’m Henrique Duarte, based in Belo Horizonte.')
@@ -54,7 +65,9 @@ test('opens the mobile menu and reaches contact from WhatsApp', async ({ page })
   await expect(menu).toBeFocused()
   await expect(menu).toHaveAttribute('aria-expanded', 'false')
 
-  await page.getByRole('link', { name: 'WhatsApp - go to contact' }).click()
+  await expect(page.getByRole('link', { name: 'Chat on WhatsApp' }))
+    .toHaveAttribute('href', 'https://wa.me/12025550147')
+  await page.goto('/contact#contact')
   await expect(page).toHaveURL('/contact#contact')
   await expect(page.locator('.page-head')).toHaveClass(/is-scrolled/)
 
