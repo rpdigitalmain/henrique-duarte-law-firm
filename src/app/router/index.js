@@ -49,6 +49,12 @@ const router = createRouter({
   },
 })
 
+router.beforeEach((to) => {
+  if (to.name === 'home' && (legacyAnchors[to.hash] ?? to.hash) === '#about') {
+    return { path: '/about', query: to.query, hash: '#about', replace: true }
+  }
+})
+
 router.afterEach((to, from, failure) => {
   if (!failure) document.title = `${to.meta.title} | ${siteTitle}`
 })

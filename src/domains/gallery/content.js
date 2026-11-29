@@ -4,7 +4,6 @@ export const gallery = {
     title: "A place to talk things through",
     intro: "Take a look around the office and see how I set up each space for visitors.",
   },
-  tourTitle: "Inside the office",
   space: {
     label: "The space",
     title: "It all starts at the meeting table.",

@@ -13,7 +13,7 @@ defineOptions({ name: 'AboutPage' })
 
 <template>
   <PageHero v-bind="about.hero" />
-  <section class="office pad">
+  <section id="about" class="office about-story pad">
     <div class="wrap two">
       <div v-reveal class="office-photo">
         <SiteImage :file="images.office" />

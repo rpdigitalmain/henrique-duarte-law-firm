@@ -8,7 +8,6 @@ import ContactSection from '../contact/ContactSection.vue'
 import { home } from './content'
 import { consultationSteps, consultationTools } from '../services/consultations'
 import { services } from '../services/practice-areas'
-import { site } from '../../app/config/site'
 import SiteImage from '../../shared/ui/SiteImage.vue'
 import SectionLabel from '../../shared/ui/SectionLabel.vue'
 
@@ -23,36 +22,6 @@ defineOptions({ name: 'HomePage' })
         <i><Icon :name="icon" /></i>
         <div>
           <h3>{{ title }}</h3>
-          <p>{{ description }}</p>
-        </div>
-      </article>
-    </div>
-  </section>
-  <section class="office pad paper" id="about">
-    <div class="wrap two">
-      <div v-reveal class="office-photo">
-        <SiteImage :file="images.office" />
-        <b>{{ site.city }}</b>
-      </div>
-      <div v-reveal>
-        <SectionLabel>{{ home.about.label }}</SectionLabel>
-        <h2>{{ home.about.title }}</h2>
-        <p v-for="paragraph in home.about.paragraphs" :key="paragraph">{{ paragraph }}</p>
-      </div>
-    </div>
-  </section>
-  <section class="partners pad wrap">
-    <div v-reveal class="heading">
-      <SectionLabel>{{ home.background.label }}</SectionLabel>
-      <h2>{{ home.background.title }}</h2>
-      <p>{{ home.background.intro }}</p>
-    </div>
-    <div class="partner-grid">
-      <article v-for="({ title, label, description }, index) in home.background.chapters" :key="title" v-reveal>
-        <SiteImage :file="images.chapters[index]" />
-        <div>
-          <h3>{{ title }}</h3>
-          <small>{{ label }}</small>
           <p>{{ description }}</p>
         </div>
       </article>
@@ -121,6 +90,23 @@ defineOptions({ name: 'HomePage' })
           <small>{{ label }}</small>
         </figcaption>
       </figure>
+    </div>
+  </section>
+  <section class="partners pad wrap">
+    <div v-reveal class="heading">
+      <SectionLabel>{{ home.background.label }}</SectionLabel>
+      <h2>{{ home.background.title }}</h2>
+      <p>{{ home.background.intro }}</p>
+    </div>
+    <div class="partner-grid">
+      <article v-for="({ title, label, description }, index) in home.background.chapters" :key="title" v-reveal>
+        <SiteImage :file="images.chapters[index]" />
+        <div>
+          <h3>{{ title }}</h3>
+          <small>{{ label }}</small>
+          <p>{{ description }}</p>
+        </div>
+      </article>
     </div>
   </section>
   <Scenarios />

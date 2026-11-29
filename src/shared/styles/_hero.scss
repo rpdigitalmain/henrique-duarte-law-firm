@@ -2,8 +2,6 @@
 
 .hero-link {
   display: inline-block;
-  background: var(--color-primary);
-  color: var(--color-white);
   padding: 12px 18px;
   border-radius: 5px;
   font-size: 12px;
@@ -71,8 +69,8 @@
 }
 
 .hero-link {
-  background: var(--color-white);
-  color: var(--color-primary);
+  background: var(--color-brand);
+  color: var(--color-white);
   margin-top: 34px;
   padding: 15px 24px;
   letter-spacing: .11em;
@@ -139,7 +137,7 @@
     letter-spacing: .17em;
   }
   .page-hero {
-    background: var(--color-primary);
+    background: var(--color-brand-dark);
     color: var(--color-white);
   }
   .page-hero {

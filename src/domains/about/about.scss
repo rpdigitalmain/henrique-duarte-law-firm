@@ -1,5 +1,15 @@
 @use "../../shared/styles/base/breakpoints";
 
+.about-story .office-photo img {
+  aspect-ratio: 3/4;
+}
+
+@media (min-width: calc(breakpoints.$tablet + 1px)) {
+  .about-story .two {
+    grid-template-columns: minmax(0,4fr) minmax(0,5fr);
+  }
+}
+
 .inner {
   .staff {
     display: grid;

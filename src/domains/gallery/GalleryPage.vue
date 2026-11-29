@@ -10,11 +10,10 @@ defineOptions({ name: 'GalleryPage' })
 
 <template>
   <PageHero v-bind="gallery.hero" />
-  <section class="pad" aria-labelledby="office-tour">
+  <section id="office-tour" class="pad" :aria-label="gallery.hero.label">
     <div class="office-gallery">
       <div v-reveal class="gallery-cover">
         <SiteImage :file="images.gallery[0]" />
-        <h2 id="office-tour">{{ gallery.tourTitle }}</h2>
       </div>
       <SiteImage :file="images.gallery[1]" v-reveal />
       <SiteImage :file="images.gallery[2]" v-reveal />

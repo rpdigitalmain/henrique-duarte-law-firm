@@ -170,10 +170,13 @@ figcaption small {
   flex: none;
   display: grid;
   place-items: center;
-  border: 1px solid var(--color-border);
   color: var(--color-primary);
-  border-radius: 8px;
   font: 22px var(--font-heading);
+}
+
+.feature-list i {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
 }
 
 .office {
@@ -286,8 +289,6 @@ figcaption small {
 .area-grid i {
   width: 72px;
   height: 72px;
-  border-radius: 50%;
-  border: 1px dashed var(--frame-dashed);
 }
 
 .area-grid small {
@@ -306,7 +307,7 @@ figcaption small {
 }
 
 .stats {
-  background: var(--color-primary);
+  background: var(--color-brand-dark);
   color: var(--color-white);
   padding-block: clamp(32px,4vw,56px);
 }

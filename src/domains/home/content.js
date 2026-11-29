@@ -18,15 +18,6 @@ export const home = {
       description: "You’ll leave with a summary of what we discussed and what still needs attention.",
     },
   ],
-  about: {
-    label: "About me",
-    title: "I learned to start by listening.",
-    paragraphs: [
-      `I’m ${site.name}, a lawyer from ${site.region}. I grew up around the notebooks my mother used to track her sewing orders.`,
-      "That’s where I saw how much it helps to write down what people agree on. I bring that habit to my consultations today.",
-      "I mainly work on family matters and contracts for small businesses.",
-    ],
-  },
   background: {
     label: "My background",
     title: "Three chapters in my career",
