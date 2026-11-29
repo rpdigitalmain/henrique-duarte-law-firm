@@ -143,7 +143,7 @@ The Lighthouse audit requires Chrome and runs three mobile measurements for Home
 
 ## Continuous Integration
 
-[GitHub Actions](.github/workflows/ci.yml) runs lint, unit, build, and browser checks on Linux and Windows with Node.js 22.18 and 24.12. The Linux jobs also check the production Nginx container, audit production dependencies, and run Lighthouse. Pull requests include dependency review.
+[GitHub Actions](.github/workflows/ci.yml) runs lint, unit, build, and browser checks on Linux and Windows with Node.js 22.18 and 24.12. The Linux jobs also check the production Nginx container, audit production dependencies, and run Lighthouse. Pull requests audit the full npm lockfile, including development dependencies, and fail on high or critical findings.
 
 With Docker running, use `act` to run the Linux jobs locally:
 
