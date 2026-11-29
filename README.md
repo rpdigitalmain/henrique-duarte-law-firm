@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/image-logo-dark.webp" alt="Henrique Duarte logo with interlocking H and D initial" width="100%" />
+  <img src="https://pub-a7f602143c7d4144b5b73a8f3a64febf.r2.dev/images/image-logo-dark.webp" alt="Henrique Duarte logo with interlocking H and D initials" width="180" />
 </p>
 
 <h1 align="center">Henrique Duarte Law Firm</h1>
@@ -159,7 +159,7 @@ The [local runner configuration](.actrc) uses `catthehacker/ubuntu:act-24.04`.
 
 ## License
 
-The source code is released under the [MIT License](LICENSE). Banner photograph by Paul Seling via [Pexels](https://www.pexels.com/photo/interior-design-of-meeting-room-in-office-20390771/).
+The source code is released under the [MIT License](LICENSE).
 
 ---
 
