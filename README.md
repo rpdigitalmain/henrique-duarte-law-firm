@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/Node.js-22.18%2B%20%7C%2024.12%2B-339933?logo=node.js&amp;logoColor=white" alt="Node.js 22.18 or 24.12 and later supported releases" />
   <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&amp;logoColor=white" alt="Docker Compose" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" /></a>
-  <a href="https://github.com/rpdigitalmain/henrique-duarte-law-firm/actions/workflows/ci.yml"><img src="https://github.com/rpdigitalmain/henrique-duarte-law-firm/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status on main" /></a>
+  <a href="https://github.com/rupasoftware/henrique-duarte-law-firm/actions/workflows/ci.yml"><img src="https://github.com/rupasoftware/henrique-duarte-law-firm/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status on main" /></a>
 </p>
 
 ---
@@ -27,17 +27,17 @@ Vue Router handles navigation, Vite and Sass build the frontend, and Nginx serve
 
 ## Contents
 
-- [Local Setup](#local-setup)
+- [Local Installation](#local-installation)
 - [Build and Deployment](#build-and-deployment)
-- [Image Configuration](#image-configuration)
+- [Project Configuration](#project-configuration)
 - [Project Structure](#project-structure)
-- [Development and Testing](#development-and-testing)
+- [Development](#development)
 - [Continuous Integration](#continuous-integration)
 - [License](#license)
 
 ---
 
-## Local Setup
+## Local Installation
 
 Use Node.js **22.18 or later in the 22.x series**, or **24.12 or later**, with npm. From the repository root:
 
@@ -73,7 +73,7 @@ Open [127.0.0.1:8080](http://127.0.0.1:8080). Set `HOST_PORT` in your environmen
 
 ---
 
-## Image Configuration
+## Project Configuration
 
 The site reads WebP objects from the public R2 URL defined in [images.js](src/app/config/images.js). Upload assets under the `images/` prefix and keep their configured filenames.
 
@@ -102,7 +102,7 @@ Verify the logo and hero URLs on the public endpoint before deploying. If an obj
 
 ---
 
-## Development and Testing
+## Development
 
 | Task | Command |
 |---|---|
@@ -166,5 +166,5 @@ The source code is released under the [MIT License](LICENSE).
 <p align="center">
   <strong>Henrique Duarte Law Firm</strong>
   <br />
-  <sub>Fictional law practice website</sub>
+  <sub>Fictional law practice website · Maintained by <a href="https://github.com/rupasoftware">RUPA Software</a></sub>
 </p>
